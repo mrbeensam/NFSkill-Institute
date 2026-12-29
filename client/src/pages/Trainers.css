@@ -424,3 +424,27 @@
     font-size: 13px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .trainers-page .reveal {
+    opacity: 0;
+    translate: 0 70px;
+    transition: opacity 1.4s ease, translate 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .trainers-page .trainers-section-heading.reveal,
+  .trainers-page .trainer-card:nth-child(3n+1),
+  .trainers-page .focus-card:nth-child(3n+1) { translate: -80px 0; }
+
+  .trainers-page .trainer-card:nth-child(3n),
+  .trainers-page .focus-card:nth-child(3n) { translate: 80px 0; }
+
+  .trainers-page .reveal.show { opacity: 1; translate: 0 0; }
+}
+
+.trainer-avatar { transition: rotate 0.8s ease, scale 0.8s ease; }
+.trainer-card:hover .trainer-avatar { rotate: 360deg; scale: 1.1; }
+
+@media (max-width: 600px) {
+  .trainers-page .trainers-btn { display: block; text-align: center; }
+  .trainers-page .technology-list { justify-content: center; }
+}

@@ -165,3 +165,48 @@
     grid-template-columns: 1fr;
   }
 }
+/* Page ke parts dheere se slide hoke aayenge */
+.admin-module-head { animation: adminLeft 0.9s ease backwards; }
+.courses-simple-form { animation: adminRight 0.9s 0.15s ease backwards; }
+.admin-table-wrap { animation: adminUp 0.9s 0.3s ease backwards; }
+.admin-module-notice { animation: adminUp 0.6s ease backwards; }
+
+.admin-primary-btn,
+.admin-ghost-btn,
+.admin-mini-btn,
+.admin-search-input,
+.courses-simple-form input,
+.courses-simple-form select,
+.admin-table td {
+  transition: all 0.35s ease;
+}
+
+.admin-primary-btn:hover,
+.admin-ghost-btn:hover,
+.admin-mini-btn:hover {
+  transform: translateY(-2px);
+}
+
+.admin-search-input:focus,
+.courses-simple-form input:focus,
+.courses-simple-form select:focus {
+  box-shadow: 0 0 0 4px rgba(245, 138, 34, 0.18);
+}
+
+.admin-table tbody tr:hover td { background: #fff7ed; }
+
+@keyframes adminLeft { from { opacity: 0; translate: -50px 0; } }
+@keyframes adminRight { from { opacity: 0; translate: 50px 0; } }
+@keyframes adminUp { from { opacity: 0; translate: 0 40px; } }
+
+/* Mobile */
+@media (max-width: 600px) {
+  .admin-module { padding: 14px; overflow: clip; }
+  .admin-search-input { width: 100%; min-width: 0; }
+  .admin-table th,
+  .admin-table td { white-space: nowrap; padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-module * { animation: none !important; transition: none !important; }
+}

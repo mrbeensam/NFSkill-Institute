@@ -1,9 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./FAQs.css";
 
 function FAQs() {
   const [openIndex, setOpenIndex] = useState(0);
+
+  // scroll par slide in / slide out
+  useEffect(() => {
+    const items = document.querySelectorAll(".faqs-hero-content, .faqs-cta");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) =>
+        e.target.classList.toggle("show", e.isIntersecting)
+      );
+    });
+    items.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const faqList = [
     {

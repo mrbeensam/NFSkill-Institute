@@ -222,3 +222,21 @@
     padding: 26px 20px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .privacy-page .reveal {
+    opacity: 0;
+    translate: -80px 0;
+    transition: opacity 1.4s ease, translate 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .privacy-page .privacy-section:nth-child(even) { translate: 80px 0; }
+  .privacy-page .privacy-hero-content,
+  .privacy-page .privacy-cta { translate: 0 60px; }
+  .privacy-page .reveal.show { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 600px) {
+  .privacy-container { padding-left: 14px; padding-right: 14px; }
+  .privacy-card-wrap { padding: 18px; }
+  .privacy-actions { flex-direction: column; }
+  .privacy-section li { overflow-wrap: anywhere; }
+}

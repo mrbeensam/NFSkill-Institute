@@ -81,3 +81,29 @@
   line-height: 1.55;
   margin: 0;
 }
+
+.why-section { overflow: clip; }
+
+.why-icon { transition: rotate 0.8s ease, scale 0.8s ease; }
+.why-card:hover .why-icon { rotate: 360deg; scale: 1.15; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .why-section .reveal {
+    opacity: 0;
+    translate: -80px 0;
+    transition: opacity 1.4s ease, translate 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .why-section .why-header { translate: 0 60px; }
+  .why-section .why-card:nth-child(3n+2) { translate: 0 80px; }
+  .why-section .why-card:nth-child(3n) { translate: 80px 0; }
+  .why-section .reveal.show { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 600px) {
+  .why-section { padding: 40px 16px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-header h2 { font-size: 1.7rem; }
+  .why-card { text-align: center; }
+  .why-icon { margin-left: auto; margin-right: auto; }
+}

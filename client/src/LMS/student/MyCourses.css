@@ -329,3 +329,32 @@
     font-size: 1.2rem;
   }
 }
+.courses-heading { animation: mcDown 0.9s ease backwards; }
+.summary-card,
+.my-course-card { animation: mcUp 0.9s ease backwards; }
+.summary-card:nth-child(2) { animation-delay: 0.15s; }
+.summary-card:nth-child(3) { animation-delay: 0.3s; }
+.enrolled-heading { animation: mcLeft 1s 0.4s ease backwards; }
+.my-course-card:nth-child(odd) { animation: mcLeft 1.2s 0.5s ease backwards; }
+.my-course-card:nth-child(even) { animation: mcRight 1.2s 0.5s ease backwards; }
+
+/* progress bar dheere bharegi */
+.progress-fill { animation: mcFill 1.8s 0.8s ease backwards; }
+
+.my-course-image img { transition: transform 0.8s ease; }
+.my-course-card:hover .my-course-image img { transform: scale(1.08); }
+
+@keyframes mcDown { from { opacity: 0; translate: 0 -40px; } }
+@keyframes mcUp { from { opacity: 0; translate: 0 40px; } }
+@keyframes mcLeft { from { opacity: 0; translate: -70px 0; } }
+@keyframes mcRight { from { opacity: 0; translate: 70px 0; } }
+@keyframes mcFill { from { width: 0; } }
+
+@media (max-width: 600px) {
+  .my-courses { overflow: clip; }
+  .courses-summary { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .my-courses * { animation: none !important; transition: none !important; }
+}

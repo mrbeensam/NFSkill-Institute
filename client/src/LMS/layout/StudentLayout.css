@@ -1,38 +1,61 @@
+
+/* =====================================
+   STUDENT LAYOUT - MAIN
+===================================== */
+
 .student-layout {
   display: flex;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
-  width: 100%;
   overflow: hidden;
   background: #ffffff;
   box-sizing: border-box;
 }
 
-/* Sidebar: stays at exact screen height, bluish gradient */
+/* =====================================
+   FIXED SIDEBAR - DESKTOP
+===================================== */
+
 .student-sidebar {
-  width: 250px;
-  height: 100%;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 250px;
+  height: 100vh;
+  height: 100dvh;
+
   overflow-y: auto;
+  overflow-x: hidden;
+
   background: linear-gradient(180deg, #142D4E, #1B2E52);
   color: #ffffff;
+
   display: flex;
   flex-direction: column;
+
   padding: 20px 14px;
   flex-shrink: 0;
   box-sizing: border-box;
+  z-index: 1000;
+
+  scrollbar-width: thin;
+  scrollbar-color: #C6A04A #142D4E;
 }
 
 /* Logo */
+
 .student-logo {
   text-align: center;
   padding-bottom: 20px;
   border-bottom: 1px solid #ffffff20;
+  flex-shrink: 0;
 }
 
 .student-logo h2 {
-  color: #F58A22;
+  color: #C6A04A;
   margin: 0;
   font-size: 1.35rem;
   animation: logoGlow 3s ease-in-out infinite;
@@ -44,12 +67,14 @@
   margin: 4px 0 0;
 }
 
-/* Sidebar Menu */
+/* Menu */
+
 .student-menu {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-top: 20px;
+  flex: 1;
 }
 
 .student-menu-link,
@@ -57,59 +82,104 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+
+  padding: 11px 12px;
   border-radius: 8px;
+
   color: #ffffff;
   text-decoration: none;
   font-size: 0.92rem;
-  transition: all 0.25s ease;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .student-menu-link:hover,
 .student-menu-link.active {
-  background: linear-gradient(135deg, #d49b27 0%, #f4c430 60%, #F58A22 100%);
+  background: linear-gradient(
+    135deg,
+    #d49b27 0%,
+    #f4c430 60%,
+    #F58A22 100%
+  );
+
   color: #142D4E;
   font-weight: 700;
-  transform: translateX(3px);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px #00000020;
 }
 
 /* Logout */
+
 .student-logout {
   margin-top: auto;
   border-top: 1px solid #ffffff20;
   border-radius: 0;
-  padding-top: 14px;
+  padding-top: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 
 .student-logout:hover {
   color: #f4c430;
+  transform: translateX(4px);
 }
 
-/* Main Content: independent vertical scroll */
+/* =====================================
+   MAIN CONTENT - INDEPENDENT SCROLL
+===================================== */
+
 .student-main {
-  flex: 1;
+  margin-left: 250px;
+
+  width: calc(100% - 250px);
   min-width: 0;
-  height: 100%;
+
+  height: 100vh;
+  height: 100dvh;
+
   overflow-y: auto;
   overflow-x: hidden;
+
   background: #ffffff;
+
   display: flex;
   flex-direction: column;
+
   box-sizing: border-box;
+
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #C6A04A #f1f3f7;
 }
 
 /* Topbar */
+
 .student-topbar {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: linear-gradient(90deg, #ffffff 0%, #f4f7fc 65%, #fff7e0 100%);
+  z-index: 100;
+
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #f4f7fc 65%,
+    #fff7e0 100%
+  );
+
   border-bottom: 1.5px solid #e6c26b;
-  padding: 12px 22px;
+
+  padding: 14px 22px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   box-shadow: 0 2px 8px rgba(20, 45, 78, 0.06);
+  flex-shrink: 0;
 }
 
 .student-topbar h3 {
@@ -119,17 +189,22 @@
 }
 
 /* Content */
+
 .student-content {
-  padding: 14px 20px 22px;
+  padding: 18px 22px 25px;
   flex: 1;
+  min-width: 0;
   box-sizing: border-box;
+
+  animation: studentPageEnter 0.45s ease both;
 }
 
 /* Breadcrumb */
+
 .student-breadcrumb {
   color: #5a6d91;
   font-size: 13px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .student-breadcrumb span {
@@ -137,47 +212,198 @@
   font-weight: 600;
 }
 
-/* Logo Animation */
+/* =====================================
+   TRANSITIONS & ANIMATIONS
+===================================== */
+
 @keyframes logoGlow {
   0%, 100% {
     text-shadow: 0 0 0 transparent;
   }
+
   50% {
     text-shadow: 0 0 12px #F58A2260;
   }
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .student-layout {
-    flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+@keyframes studentPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scrollbar */
+
+.student-main::-webkit-scrollbar,
+.student-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.student-main::-webkit-scrollbar-thumb,
+.student-sidebar::-webkit-scrollbar-thumb {
+  background: #C6A04A;
+  border-radius: 10px;
+}
+
+/* =====================================
+   TABLET & MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .student-layout {
+    display: flex;
+    flex-direction: column;
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+  }
+
+  /* Fixed top navigation sidebar */
 
   .student-sidebar {
-    width: auto;
+    position: sticky;
+    top: 0;
+    left: 0;
+    bottom: auto;
+
+    width: 100%;
     height: auto;
-    position: static;
-    overflow-y: visible;
+    max-height: 190px;
+
+    padding: 10px 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border-bottom: 3px solid #C6A04A;
+
+    z-index: 1000;
+    flex-shrink: 0;
   }
 
-  .student-main {
-    height: auto;
-    overflow-y: visible;
+  .student-logo {
+    padding-bottom: 8px;
   }
+
+  .student-logo h2 {
+    font-size: 1.1rem;
+  }
+
+  .student-logo p {
+    font-size: 11px;
+  }
+
+  /* Mobile horizontal menu */
 
   .student-menu {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-direction: row;
+
+    gap: 8px;
+    margin-top: 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding-bottom: 6px;
+    flex: none;
+    scrollbar-width: thin;
+  }
+
+  .student-menu-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+
+    padding: 9px 13px;
+    font-size: 0.82rem;
+  }
+
+  .student-menu-link:hover,
+  .student-menu-link.active {
+    transform: translateY(-2px);
+  }
+
+  /* Logout */
+
+  .student-logout {
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-top: 1px solid #ffffff20;
+    font-size: 0.82rem;
+  }
+
+  /* Independent content scrolling */
+
+  .student-main {
+    margin-left: 0;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    flex: 1;
+
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .student-topbar {
     padding: 12px 15px;
   }
 
+  .student-topbar h3 {
+    font-size: 0.95rem;
+  }
+
   .student-content {
-    padding: 12px 14px 18px;
+    padding: 14px 14px 22px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+  .student-sidebar {
+    max-height: 165px;
+    padding: 8px 10px;
+  }
+
+  .student-logo h2 {
+    font-size: 1rem;
+  }
+
+  .student-menu-link {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+  }
+
+  .student-topbar {
+    padding: 10px 12px;
+  }
+
+  .student-content {
+    padding: 12px 10px 20px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .student-layout *,
+  .student-layout *::before,
+  .student-layout *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

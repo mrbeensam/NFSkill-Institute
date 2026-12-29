@@ -1,7 +1,25 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./PrivacyPolicy.css";
 
 function PrivacyPolicy() {
+  // scroll par slide in / slide out
+  useEffect(() => {
+    const items = document.querySelectorAll(
+      ".privacy-hero-content, .privacy-intro, .privacy-section, .privacy-cta"
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) =>
+        e.target.classList.toggle("show", e.isIntersecting)
+      );
+    });
+    items.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   const sections = [
     {
       title: "1. Information We Collect",

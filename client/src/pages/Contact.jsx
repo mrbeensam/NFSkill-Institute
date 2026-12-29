@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -20,6 +20,23 @@ const Contact = () => {
   });
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  // scroll par slide in / slide out
+  useEffect(() => {
+    const items = document.querySelectorAll(
+      ".contact-header, .contact-info-card, .contact-form-panel"
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) =>
+        e.target.classList.toggle("show", e.isIntersecting)
+      );
+    });
+    items.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

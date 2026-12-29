@@ -1,7 +1,25 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Trainers.css";
 
 function Trainers() {
+  // scroll par slide in / slide out
+  useEffect(() => {
+    const items = document.querySelectorAll(
+      ".trainers-hero-content, .trainers-section-heading, .trainer-card, .focus-card, .technology-list, .trainers-cta"
+    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) =>
+        e.target.classList.toggle("show", e.isIntersecting)
+      );
+    });
+    items.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   const trainers = [
     {
       id: 1,

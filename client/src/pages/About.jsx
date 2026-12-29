@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './About.css';
 
 const MISSION_COPY =
@@ -80,6 +80,22 @@ const PILLARS = [
 ];
 
 const About = () => {
+  useEffect(() => {
+    const items = document.querySelectorAll(
+      '.about-intro-text, .about-intro-media, .about-section-head, .about-row-text, .about-row-media'
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.target.classList.toggle('show', e.isIntersecting));
+      },
+      { rootMargin: '-10% 0px' }
+    );
+    items.forEach((el) => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
   return (
     <main className="about-page">
       {/* 1. Full-Width Top Banner */}

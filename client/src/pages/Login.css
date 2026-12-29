@@ -342,3 +342,18 @@
     padding: 32px 24px;
   }
 } 
+.login-left { animation: loginLeft 1.2s ease backwards; }
+.login-right { animation: loginRight 1.2s ease backwards; }
+.input-group input, .submit-btn { transition: all 0.4s ease; }
+.submit-btn:hover:not(:disabled) { translate: 0 -3px; }
+.alert-box { animation: loginUp 0.5s ease; }
+
+@keyframes loginLeft { from { opacity: 0; translate: -80px 0; } }
+@keyframes loginRight { from { opacity: 0; translate: 80px 0; } }
+@keyframes loginUp { from { opacity: 0; translate: 0 15px; } }
+
+@media (max-width: 600px) {
+  .login-page { padding: 12px; overflow: clip; }
+  .login-left, .login-right { padding: 24px 18px; }
+  .input-group input { font-size: 16px; }
+}

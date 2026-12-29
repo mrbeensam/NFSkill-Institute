@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   FaLaptopCode,
   FaChalkboardTeacher,
@@ -55,6 +55,21 @@ const reasons = [
 ];
 
 const WhyChooseUs = () => {
+  // scroll par slide in / slide out
+  useEffect(() => {
+    const items = document.querySelectorAll(".why-header, .why-card");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) =>
+        e.target.classList.toggle("show", e.isIntersecting)
+      );
+    });
+    items.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="why-section">
       <div className="why-header">

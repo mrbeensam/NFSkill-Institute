@@ -176,3 +176,76 @@
     height: 260px;
   }
 }
+
+.site-footer {
+  overflow: clip;
+}
+
+/* Stops the Contact page's .contact-icon style affecting the footer */
+.site-footer .contact-icon {
+  width: 18px;
+  height: 18px;
+  background: none;
+  border-radius: 0;
+}
+
+.site-footer .footer-col {
+  min-width: 0;
+}
+
+.footer-links a,
+.contact-list a {
+  display: inline-block;
+  transition: color 0.4s ease, translate 0.4s ease;
+}
+
+.footer-links a:hover,
+.contact-list a:hover {
+  translate: 6px 0;
+}
+
+/* Slide-in animation: applies only to elements with the "reveal" class */
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer .reveal {
+    opacity: 0;
+    translate: -80px 0;
+    transition: opacity 1.5s ease, translate 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-footer .footer-col:where(.reveal):nth-child(2),
+  .site-footer .footer-bottom:where(.reveal) {
+    translate: 0 60px;
+    transition-delay: 0.2s;
+  }
+
+  .site-footer .footer-col:where(.reveal):nth-child(3) {
+    translate: 80px 0;
+    transition-delay: 0.4s;
+  }
+
+  .site-footer .reveal.show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 40px 18px 80px;
+    text-align: center;
+  }
+
+  .contact-list li,
+  .social-row {
+    justify-content: center;
+  }
+
+  .footer-slide-img {
+    height: 230px;
+  }
+
+  .footer-slide-overlay p {
+    font-size: 14px;
+  }
+}

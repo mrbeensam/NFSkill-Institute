@@ -24,20 +24,17 @@ function StudentLayout() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const savedProfile = JSON.parse(
-    localStorage.getItem("nfskills_student_profile") || "null"
+  const savedUser = JSON.parse(
+    localStorage.getItem("nfskills_student_user") || "null"
   );
-  const studentName =
-    localStorage.getItem("nfskills_student") ||
-    savedProfile?.fullName ||
-    "Student";
+  const studentName = savedUser?.name || "Student";
 
   const currentBreadcrumb = breadcrumbMap[location.pathname] || "Dashboard";
 
   const handleLogout = (e) => {
     e.preventDefault();
-    localStorage.removeItem("nfskills_student");
-    localStorage.removeItem("nfskills_token");
+    localStorage.removeItem("nfskills_student_token");
+    localStorage.removeItem("nfskills_student_user");
     navigate("/login", { replace: true });
   };
 

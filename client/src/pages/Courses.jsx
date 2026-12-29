@@ -12,8 +12,9 @@ const coursesData = [
     shortDesc:
       "NFskills Institute’s AWS course provides hands-on training in cloud management, virtual networking, and essential AWS services, equipping you with the skills needed to begin a strong career in cloud technology and enterprise solutions.",
     fullDesc: [
-      "NFskills Institute’s Azure Fundamentals course delivers a comprehensive, hands-on learning experience designed to build a solid foundation in Microsoft Azure. Through practical exercises and real-world labs, learners explore cloud management techniques, virtual network configuration, compute and storage services, and key Azure tools used across modern enterprises.",
-      "The course emphasizes practical skills that prepare you to confidently deploy, manage, and optimize Azure resources in professional environments. Whether you’re entering the cloud field or strengthening your IT skillset, this program equips you with the expertise required for a successful career in cloud technology, infrastructure management, and enterprise-level cloud solutions.",
+      "NFskills Institute’s AWS course is designed to build a strong foundation in Amazon Web Services through hands-on training. You learn core services such as EC2 for virtual servers, S3 for storage, RDS for databases and VPC for virtual networking.",
+      "The course also covers identity and access management (IAM), load balancing, auto scaling, monitoring with CloudWatch and security best practices. Practical labs help you deploy and manage applications on the cloud.",
+      "This program prepares you for roles such as Cloud Engineer, AWS Administrator or Cloud Support Associate, and helps you build a base for AWS certification.",
     ],
   },
   {

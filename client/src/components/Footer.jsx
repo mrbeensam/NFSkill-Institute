@@ -45,8 +45,10 @@ export default function Footer() {
           <h3>Quick Links</h3>
 
           <ul className="footer-links">
-            <li><Link to="/about">About Us</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>
+            <li><Link to="/trainers">Trainers</Link></li>
+            <li><Link to="/why-choose-us">Why Choose Us</Link></li>
+            <li><Link to="/admin-login">Admin Login</Link></li>
             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
             <li><Link to="/faqs">FAQs</Link></li>
           </ul>
