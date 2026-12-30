@@ -32,8 +32,8 @@ import AdminLayout from "./LMS/components/AdminLayout";
 import AdminDashboard from "./LMS/admin/AdminDashboard";
 import CoursesAdmin from "./LMS/admin/Courses";
 import Batches from "./LMS/admin/Batches";
-import Enrollments from "./LMS/admin/Enrollments";
 import ManageStudents from "./LMS/admin/ManageStudents";
+import AssignmentsAdmin from "./LMS/admin/Assignments";
 
 import "./App.css";
 
@@ -53,9 +53,7 @@ function App() {
 
       <main>
         <Routes>
-          {/* ==================================
-              PUBLIC WEBSITE ROUTES
-          ================================== */}
+          {/* PUBLIC WEBSITE ROUTES */}
 
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -75,10 +73,7 @@ function App() {
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
-          {/* ==================================
-              STUDENT: CHANGE PASSWORD
-              Separate protected route
-          ================================== */}
+          {/* STUDENT CHANGE PASSWORD */}
 
           <Route
             path="/student/change-password"
@@ -89,9 +84,7 @@ function App() {
             }
           />
 
-          {/* ==================================
-              PROTECTED STUDENT LMS ROUTES
-          ================================== */}
+          {/* PROTECTED STUDENT LMS ROUTES */}
 
           <Route
             path="/student"
@@ -103,24 +96,13 @@ function App() {
           >
             <Route index element={<StudentDashboard />} />
 
-            <Route
-              path="dashboard"
-              element={<StudentDashboard />}
-            />
+            <Route path="dashboard" element={<StudentDashboard />} />
 
-            <Route
-              path="courses"
-              element={<MyCourses />}
-            />
+            <Route path="courses" element={<MyCourses />} />
 
             <Route
               path="lectures"
-              element={
-                <Navigate
-                  to="/student/video-lectures"
-                  replace
-                />
-              }
+              element={<Navigate to="/student/video-lectures" replace />}
             />
 
             <Route
@@ -128,45 +110,24 @@ function App() {
               element={<VideoLectures />}
             />
 
-            <Route
-              path="attendance"
-              element={<Attendance />}
-            />
+            <Route path="attendance" element={<Attendance />} />
 
-            <Route
-              path="assignments"
-              element={<Assignments />}
-            />
+            <Route path="assignments" element={<Assignments />} />
 
-            <Route
-              path="profile"
-              element={<MyProfile />}
-            />
+            <Route path="profile" element={<MyProfile />} />
 
             <Route
               path="my-profile"
-              element={
-                <Navigate
-                  to="/student/profile"
-                  replace
-                />
-              }
+              element={<Navigate to="/student/profile" replace />}
             />
           </Route>
 
-          {/* ==================================
-              ADMIN LMS ROUTES
-          ================================== */}
+          {/* ADMIN LMS ROUTES */}
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route
               index
-              element={
-                <Navigate
-                  to="/admin/dashboard"
-                  replace
-                />
-              }
+              element={<Navigate to="/admin/dashboard" replace />}
             />
 
             <Route
@@ -174,19 +135,13 @@ function App() {
               element={<AdminDashboard />}
             />
 
-            <Route
-              path="courses"
-              element={<CoursesAdmin />}
-            />
+            <Route path="courses" element={<CoursesAdmin />} />
+
+            <Route path="batches" element={<Batches />} />
 
             <Route
-              path="batches"
-              element={<Batches />}
-            />
-
-            <Route
-              path="enrollments"
-              element={<Enrollments />}
+              path="assignments"
+              element={<AssignmentsAdmin />}
             />
 
             <Route
@@ -195,12 +150,9 @@ function App() {
             />
           </Route>
 
-          {/* ==================================
-              DEFAULT ROUTE
-          ================================== */}
+          {/* DEFAULT ROUTE */}
 
           <Route path="*" element={<Home />} />
-
         </Routes>
       </main>
 

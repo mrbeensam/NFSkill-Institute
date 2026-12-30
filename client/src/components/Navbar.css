@@ -1,3 +1,4 @@
+
 .navbar {
   min-height: 85px;
   width: 100%;
@@ -10,6 +11,20 @@
   justify-content: space-between;
   position: relative;
   z-index: 1000;
+
+  /* Navbar entrance animation */
+  animation: navbarSlideDown 0.7s ease-out both;
+}
+
+@keyframes navbarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .logo img {
@@ -17,6 +32,11 @@
   height: 85px;
   object-fit: contain;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.06);
 }
 
 .nav-links {
@@ -33,6 +53,25 @@
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Animated gold underline */
+.nav-links a:not(.login-btn)::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #C6A04A;
+  left: 0;
+  bottom: -6px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:not(.login-btn):hover::after,
+.nav-links a:not(.login-btn).active::after {
+  width: 100%;
 }
 
 .nav-links a:hover,
@@ -40,6 +79,7 @@
   color: #C6A04A;
 }
 
+/* Login button animation */
 .nav-links a.login-btn {
   display: inline-block;
   background: #C6A04A;
@@ -47,6 +87,14 @@
   padding: 10px 22px;
   border-radius: 5px;
   font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.nav-links a.login-btn:hover {
+  background: #fff;
+  color: #142D4E;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .menu-btn {
@@ -58,8 +106,14 @@
   color: #fff;
   font-size: 26px;
   cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
+.menu-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Mobile responsive navbar */
 @media (max-width: 800px) {
   .menu-btn {
     display: block;
@@ -71,11 +125,24 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding-bottom: 12px;
+    padding: 10px 18px 12px;
+    background: #142D4E;
   }
 
   .nav-links.open {
     display: flex;
+    animation: mobileMenuSlide 0.35s ease-out both;
+  }
+
+  @keyframes mobileMenuSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .nav-links a {
@@ -86,5 +153,16 @@
   .nav-links a.login-btn {
     display: block;
     text-align: center;
+    margin-top: 8px;
+  }
+}
+
+/* Accessibility: respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -5,10 +5,10 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   FaTachometerAlt,
   FaBookOpen,
-  FaUsers,
   FaClipboardList,
   FaSignOutAlt,
   FaUserGraduate,
+  FaTasks,
 } from "react-icons/fa";
 
 import "./AdminLayout.css";
@@ -44,17 +44,14 @@ const AdminLayout = () => {
 
   return (
     <div className="admin-layout">
-
       {/* Sidebar */}
       <aside className="admin-sidebar">
-
         <div className="admin-sidebar-brand">
           <span className="admin-sidebar-tag">NFskills LMS</span>
           <h2>Admin Panel</h2>
         </div>
 
         <nav className="admin-nav">
-
           <NavLink
             to="/admin/dashboard"
             className={({ isActive }) =>
@@ -82,13 +79,14 @@ const AdminLayout = () => {
             <FaClipboardList /> Batches
           </NavLink>
 
+          {/* Assignments */}
           <NavLink
-            to="/admin/enrollments"
+            to="/admin/assignments"
             className={({ isActive }) =>
               isActive ? "admin-nav-link active" : "admin-nav-link"
             }
           >
-            <FaUsers /> Enrollments
+            <FaTasks /> Assignments
           </NavLink>
 
           {/* Manage Students */}
@@ -100,7 +98,6 @@ const AdminLayout = () => {
           >
             <FaUserGraduate /> Manage Students
           </NavLink>
-
         </nav>
 
         <button
@@ -110,12 +107,10 @@ const AdminLayout = () => {
         >
           <FaSignOutAlt /> Logout
         </button>
-
       </aside>
 
       {/* Main Area */}
       <div className="admin-main-area">
-
         <header className="admin-topbar">
           <div>
             <h1 className="admin-topbar-title">
@@ -132,7 +127,6 @@ const AdminLayout = () => {
         <main className="admin-content">
           <Outlet />
         </main>
-
       </div>
     </div>
   );
