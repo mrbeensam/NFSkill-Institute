@@ -27,7 +27,7 @@
   display: flex;
   min-height: 360px;
   border-bottom: 5px solid var(--orange);
-  background: url('/images/about-banner.jpg') center/cover no-repeat, var(--navy-deep);
+  background: url('/images/about-us-information.avif') center/cover no-repeat, var(--navy-deep);
 }
 .about-banner-overlay {
   display: flex;

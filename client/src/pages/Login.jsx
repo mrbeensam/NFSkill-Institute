@@ -14,6 +14,7 @@ import {
 import "./Login.css";
 
 const AUTH_API = `${import.meta.env.VITE_API_URL}/api/student-auth`;
+
 const Login = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -73,7 +74,7 @@ const Login = () => {
         );
       }
 
-      // Save student authentication details
+      // Save authentication details
       localStorage.setItem("nfskills_student_token", data.token);
 
       localStorage.setItem(
@@ -81,15 +82,21 @@ const Login = () => {
         JSON.stringify(data.student)
       );
 
-      setSuccess(`Welcome back, ${data.student.name}!`);
+      setSuccess(`Welcome, ${data.student.name}!`);
 
-      // Open Student Dashboard
-      navigate("/student/dashboard", {
-        replace: true,
-        state: {
-          selectedCourse,
-        },
-      });
+      // First-time login: change password
+      if (data.student.mustChangePassword) {
+        navigate("/student/change-password", {
+          replace: true,
+        });
+      } else {
+        navigate("/student/dashboard", {
+          replace: true,
+          state: {
+            selectedCourse,
+          },
+        });
+      }
     } catch (err) {
       setError(err.message || "Unable to login. Please try again.");
     } finally {
@@ -216,7 +223,7 @@ const Login = () => {
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
-                placeholder="Temporary Password"
+                placeholder="Password"
                 value={formData.password}
                 onChange={handleChange}
                 autoComplete="current-password"

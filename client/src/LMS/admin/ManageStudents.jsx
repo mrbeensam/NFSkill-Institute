@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./ManageStudents.css";
 
 const API_URL = `${import.meta.env.VITE_API_URL}/api/student-auth`;
+const BATCH_API_URL = `${import.meta.env.VITE_API_URL}/api/batches`;
 
 const courses = [
   "AWS",
@@ -19,6 +20,8 @@ const courses = [
 
 const ManageStudents = () => {
   const [students, setStudents] = useState([]);
+  const [batches, setBatches] = useState([]);
+
   const [search, setSearch] = useState("");
   const [courseFilter, setCourseFilter] = useState("All Courses");
   const [statusFilter, setStatusFilter] = useState("All Status");
@@ -26,6 +29,8 @@ const ManageStudents = () => {
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingBatches, setLoadingBatches] = useState(false);
+
   const [error, setError] = useState("");
   const [credentials, setCredentials] = useState(null);
 
@@ -57,6 +62,7 @@ const ManageStudents = () => {
     (student) => getStudentStatus(student) === "inactive"
   ).length;
 
+  // Reset form
   const resetForm = () => {
     setFormData({
       name: "",
@@ -66,6 +72,7 @@ const ManageStudents = () => {
     });
   };
 
+  // Fetch Students
   const fetchStudents = async () => {
     try {
       setLoading(true);
@@ -90,21 +97,67 @@ const ManageStudents = () => {
     }
   };
 
+  // Fetch Existing Batches from Database
+  const fetchBatches = async () => {
+    try {
+      setLoadingBatches(true);
+
+      const response = await fetch(BATCH_API_URL, {
+        method: "GET",
+        headers: getHeaders(),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to fetch batches.");
+      }
+
+      // Your batchRoutes GET API returns an array.
+      setBatches(Array.isArray(data) ? data : data.batches || []);
+    } catch (err) {
+      setBatches([]);
+      setError(err.message || "Unable to load existing batches.");
+    } finally {
+      setLoadingBatches(false);
+    }
+  };
+
   useEffect(() => {
     fetchStudents();
+    fetchBatches();
   }, []);
 
+  // Handle Form Changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
       [name]: value,
+
+      // Reset selected batch when course changes
+      ...(name === "course" ? { batch: "" } : {}),
     }));
   };
 
+  // Show batches matching selected course
+  const availableBatches = batches.filter((batch) => {
+    return (
+      !formData.course ||
+      (batch.course || "").trim().toLowerCase() ===
+        formData.course.trim().toLowerCase()
+    );
+  });
+
+  // Create Student
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!formData.batch) {
+      setError("Please select an existing batch.");
+      return;
+    }
 
     try {
       setSaving(true);
@@ -135,6 +188,7 @@ const ManageStudents = () => {
     }
   };
 
+  // Delete Student
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this student?"
@@ -166,6 +220,7 @@ const ManageStudents = () => {
     }
   };
 
+  // Copy Credentials
   const copyCredentials = async () => {
     if (!credentials) return;
 
@@ -192,6 +247,7 @@ const ManageStudents = () => {
     }
   };
 
+  // Search and Filters
   const filteredStudents = useMemo(() => {
     return students.filter((student) => {
       const searchText = search.trim().toLowerCase();
@@ -227,9 +283,13 @@ const ManageStudents = () => {
       {/* Page Header */}
       <div className="students-header">
         <div>
-          <span className="students-page-label">STUDENT MANAGEMENT</span>
+          <span className="students-page-label">
+            STUDENT MANAGEMENT
+          </span>
           <h2>Manage Students</h2>
-          <p>Manage student accounts, courses and batches in one place.</p>
+          <p>
+            Manage student accounts, courses and batches in one place.
+          </p>
         </div>
 
         <button
@@ -237,6 +297,9 @@ const ManageStudents = () => {
           onClick={() => {
             setShowForm(!showForm);
             setError("");
+            if (!showForm) {
+              fetchBatches();
+            }
           }}
         >
           {showForm ? "✕ Close Form" : "+ Add New Student"}
@@ -291,6 +354,7 @@ const ManageStudents = () => {
       {/* Add Student Form */}
       {showForm && (
         <form className="student-form" onSubmit={handleSubmit}>
+
           <div className="student-form-heading">
             <div>
               <h3>Add New Student</h3>
@@ -340,25 +404,57 @@ const ManageStudents = () => {
             </select>
           </div>
 
+          {/* Dynamic Batch Dropdown */}
           <div className="form-group">
-            <label>Batch</label>
-            <input
-              type="text"
+            <label>Select Batch</label>
+
+            <select
               name="batch"
-              placeholder="Enter batch name"
               value={formData.batch}
               onChange={handleChange}
               required
-            />
+              disabled={!formData.course || loadingBatches}
+            >
+              <option value="">
+                {!formData.course
+                  ? "First Select Course"
+                  : loadingBatches
+                  ? "Loading Batches..."
+                  : "Select Existing Batch"}
+              </option>
+
+              {availableBatches.map((batch) => (
+                <option
+                  key={batch._id}
+                  value={batch.name}
+                >
+                  {batch.name} ({batch.course})
+                </option>
+              ))}
+            </select>
+
+            {!loadingBatches &&
+              formData.course &&
+              availableBatches.length === 0 && (
+                <small>
+                  No existing batches found for this course.
+                  Please create a batch in Manage Batches first.
+                </small>
+              )}
           </div>
 
           <button
             type="submit"
             className="add-student-btn"
-            disabled={saving}
+            disabled={
+              saving ||
+              loadingBatches ||
+              !formData.batch
+            }
           >
             {saving ? "Creating Student..." : "Create Student"}
           </button>
+
         </form>
       )}
 
