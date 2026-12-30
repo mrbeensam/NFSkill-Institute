@@ -8,6 +8,84 @@
   width: 100%;
   color: #162442;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  animation: vlPageEnter 0.65s ease both;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes vlPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vlFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vlFadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vlFadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vlSoftPulse {
+  0%, 100% {
+    box-shadow: 0 5px 14px rgba(20, 45, 78, 0.06);
+  }
+  50% {
+    box-shadow: 0 8px 20px rgba(212, 155, 39, 0.13);
+  }
+}
+
+@keyframes vlIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes vlTabEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* =========================
@@ -32,6 +110,13 @@
   border: 1.5px solid #e6c26b;
   border-left: 5px solid #2b4575;
   box-shadow: 0 5px 14px rgba(20, 45, 78, 0.06);
+  animation: vlFadeUp 0.65s ease both;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.video-lectures .vl-header:hover {
+  box-shadow: 0 9px 22px rgba(20, 45, 78, 0.11);
+  border-left-color: #d49b27;
 }
 
 .video-lectures .vl-header h1 {
@@ -69,6 +154,17 @@
   );
   border: 1px solid #f6d57a;
   color: #142d4e;
+  animation: vlTabEnter 0.5s ease both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.video-lectures .vl-stat-pill:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.video-lectures .vl-stat-pill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(212, 155, 39, 0.25);
 }
 
 .video-lectures .vl-stat-pill.pending {
@@ -101,6 +197,8 @@
   gap: 0.55rem;
   flex-wrap: wrap;
   margin-bottom: 0.9rem;
+  animation: vlFadeUp 0.7s ease both;
+  animation-delay: 0.1s;
 }
 
 .video-lectures .vl-course-tab {
@@ -115,12 +213,14 @@
   font-size: 0.83rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .video-lectures .vl-course-tab:hover {
   border-color: #d49b27;
   background: #fff8e3;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(212, 155, 39, 0.15);
 }
 
 .video-lectures .vl-course-tab small {
@@ -141,6 +241,7 @@
   border-color: #d49b27;
   color: #fff8e2;
   box-shadow: 0 4px 12px rgba(45, 79, 130, 0.2);
+  transform: translateY(-2px);
 }
 
 .video-lectures .vl-course-tab.active small {
@@ -170,6 +271,13 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 5px 14px rgba(20, 45, 78, 0.06);
+  animation: vlFadeLeft 0.75s ease both;
+  animation-delay: 0.15s;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-lectures .vl-player-card:hover {
+  box-shadow: 0 12px 26px rgba(20, 45, 78, 0.12);
 }
 
 /* Embedded Video Frame */
@@ -210,11 +318,13 @@
   justify-content: center;
   align-items: center;
   text-align: center;
+  animation: vlFadeUp 0.6s ease both;
 }
 
 .video-lectures .vl-player-placeholder > span {
   font-size: 45px;
   color: #f4c430;
+  animation: vlIconFloat 2.5s ease-in-out infinite;
 }
 
 .video-lectures .vl-player-placeholder h2 {
@@ -248,6 +358,7 @@
     #f7faff 65%,
     #fff9e6 100%
   );
+  animation: vlFadeUp 0.6s ease both;
 }
 
 .video-lectures .vl-badge {
@@ -260,6 +371,12 @@
   font-size: 0.7rem;
   font-weight: 700;
   margin-bottom: 0.3rem;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.video-lectures .vl-badge:hover {
+  background: #f4c430;
+  transform: scale(1.04);
 }
 
 .video-lectures .vl-player-meta h2 {
@@ -286,7 +403,7 @@
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .video-lectures .vl-status-toggle.pending {
@@ -306,7 +423,12 @@
 }
 
 .video-lectures .vl-status-toggle:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(212, 155, 39, 0.2);
+}
+
+.video-lectures .vl-status-toggle:active {
+  transform: scale(0.96);
 }
 
 /* =========================
@@ -319,6 +441,13 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 5px 14px rgba(20, 45, 78, 0.06);
+  animation: vlFadeRight 0.75s ease both;
+  animation-delay: 0.2s;
+  transition: box-shadow 0.3s ease;
+}
+
+.video-lectures .vl-playlist-card:hover {
+  box-shadow: 0 12px 25px rgba(20, 45, 78, 0.1);
 }
 
 .video-lectures .vl-playlist-head {
@@ -370,11 +499,38 @@
   border: 1px solid #e1e8f3;
   background: #ffffff;
   text-align: left;
-  transition: all 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  animation: vlFadeUp 0.5s ease both;
+}
+
+.video-lectures .vl-lecture-item:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.video-lectures .vl-lecture-item:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.video-lectures .vl-lecture-item:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.video-lectures .vl-lecture-item:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.video-lectures .vl-lecture-item:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.video-lectures .vl-lecture-item:nth-child(6) {
+  animation-delay: 0.3s;
 }
 
 .video-lectures .vl-lecture-item:hover {
   border-color: #d49b27;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(20, 45, 78, 0.08);
 }
 
 .video-lectures .vl-lecture-item.playing {
@@ -384,6 +540,7 @@
     #f4f8fe 0%,
     #fff8e3 100%
   );
+  box-shadow: 0 3px 12px rgba(212, 155, 39, 0.12);
 }
 
 /* Lecture Information */
@@ -408,6 +565,13 @@
   font-size: 0.78rem;
   font-weight: 700;
   flex-shrink: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.video-lectures .vl-lecture-item:hover .vl-index {
+  background: #d49b27;
+  color: #142d4e;
+  transform: rotate(-5deg) scale(1.08);
 }
 
 .video-lectures .vl-lecture-info h4 {
@@ -433,6 +597,11 @@
   border-radius: 999px;
   font-weight: 700;
   font-size: 0.68rem;
+  transition: transform 0.2s ease;
+}
+
+.video-lectures .vl-chip:hover {
+  transform: scale(1.05);
 }
 
 .video-lectures .vl-chip.completed {
@@ -465,7 +634,7 @@
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .video-lectures .vl-play-btn {
@@ -487,6 +656,8 @@
     #f58a22 100%
   );
   color: #142d4e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(212, 155, 39, 0.2);
 }
 
 .video-lectures .vl-check-btn {
@@ -498,6 +669,12 @@
 
 .video-lectures .vl-check-btn:hover {
   background: #f4c430;
+  transform: translateY(-2px);
+}
+
+.video-lectures .vl-play-btn:active,
+.video-lectures .vl-check-btn:active {
+  transform: scale(0.95);
 }
 
 /* =========================
@@ -516,6 +693,13 @@
   );
   text-align: center;
   box-shadow: 0 6px 16px rgba(20, 45, 78, 0.06);
+  animation: vlFadeUp 0.65s ease both;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.video-lectures .vl-lock-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20, 45, 78, 0.1);
 }
 
 .video-lectures .vl-lock-card h3 {
@@ -541,6 +725,15 @@
   );
   color: #142d4e;
   font-size: 0.86rem;
+}
+
+.video-lectures .vl-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(212, 155, 39, 0.25);
+}
+
+.video-lectures .vl-btn-primary:active {
+  transform: scale(0.96);
 }
 
 /* =========================
@@ -628,5 +821,20 @@
 
   .video-lectures .vl-player-placeholder p {
     font-size: 12px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .video-lectures *,
+  .video-lectures *::before,
+  .video-lectures *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -250,3 +250,166 @@
   .contact-info-card a { overflow-wrap: anywhere; }
   .contact-submit-btn { width: 100%; justify-content: center; }
 }
+
+/* ========================================
+   EXTRA COURSES RESPONSIVE IMPROVEMENTS
+======================================== */
+
+.courses-section,
+.courses-grid,
+.course-card,
+.course-content {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.courses-grid {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 310px), 1fr)
+  );
+}
+
+.course-title-row,
+.modal-header-row {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.course-title-row h2,
+.modal-header-row h2 {
+  overflow-wrap: anywhere;
+}
+
+.course-actions {
+  flex-wrap: wrap;
+}
+
+.course-actions button {
+  min-height: 42px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .courses-section {
+    padding: 40px 18px;
+  }
+
+  .courses-header {
+    margin-bottom: 30px;
+  }
+
+  .courses-header h1 {
+    font-size: 1.9rem;
+  }
+
+  .courses-grid {
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .courses-section {
+    padding: 30px 14px;
+  }
+
+  .courses-header {
+    margin-bottom: 25px;
+  }
+
+  .courses-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .courses-header p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .courses-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .course-image-wrapper {
+    height: 175px;
+  }
+
+  .course-content {
+    padding: 16px;
+  }
+
+  .course-title-row {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .course-actions {
+    flex-direction: column;
+  }
+
+  .course-actions button {
+    width: 100%;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .modal-box {
+    max-height: 90dvh;
+  }
+
+  .modal-image {
+    height: 180px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-header-row {
+    align-items: flex-start;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+  .courses-section {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .courses-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .course-content {
+    padding: 13px;
+  }
+
+  .course-image-wrapper {
+    height: 150px;
+  }
+
+  .modal-body {
+    padding: 13px;
+  }
+
+  .modal-text {
+    font-size: 0.88rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .courses-section *,
+  .courses-section *::before,
+  .courses-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

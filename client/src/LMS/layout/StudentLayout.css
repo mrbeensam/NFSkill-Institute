@@ -14,7 +14,7 @@
 }
 
 /* =====================================
-   FIXED SIDEBAR - DESKTOP
+   DESKTOP SIDEBAR
 ===================================== */
 
 .student-sidebar {
@@ -45,8 +45,6 @@
   scrollbar-color: #C6A04A #142D4E;
 }
 
-/* Logo */
-
 .student-logo {
   text-align: center;
   padding-bottom: 20px;
@@ -66,8 +64,6 @@
   font-size: 12.5px;
   margin: 4px 0 0;
 }
-
-/* Menu */
 
 .student-menu {
   display: flex;
@@ -90,8 +86,7 @@
   text-decoration: none;
   font-size: 0.92rem;
 
-  transition:
-    background 0.3s ease,
+  transition: background 0.3s ease,
     color 0.3s ease,
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -112,8 +107,6 @@
   box-shadow: 0 4px 12px #00000020;
 }
 
-/* Logout */
-
 .student-logout {
   margin-top: auto;
   border-top: 1px solid #ffffff20;
@@ -128,8 +121,16 @@
   transform: translateX(4px);
 }
 
+/* Desktop hidden controls */
+
+.student-hamburger,
+.student-sidebar-close,
+.student-sidebar-overlay {
+  display: none;
+}
+
 /* =====================================
-   MAIN CONTENT - INDEPENDENT SCROLL
+   MAIN CONTENT
 ===================================== */
 
 .student-main {
@@ -156,7 +157,9 @@
   scrollbar-color: #C6A04A #f1f3f7;
 }
 
-/* Topbar */
+/* =====================================
+   TOPBAR
+===================================== */
 
 .student-topbar {
   position: sticky;
@@ -182,13 +185,27 @@
   flex-shrink: 0;
 }
 
+.student-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .student-topbar h3 {
   color: #142D4E;
   margin: 0;
   font-size: 1.05rem;
 }
 
-/* Content */
+.student-welcome {
+  color: #142D4E;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =====================================
+   PAGE CONTENT
+===================================== */
 
 .student-content {
   padding: 18px 22px 25px;
@@ -198,8 +215,6 @@
 
   animation: studentPageEnter 0.45s ease both;
 }
-
-/* Breadcrumb */
 
 .student-breadcrumb {
   color: #5a6d91;
@@ -213,7 +228,7 @@
 }
 
 /* =====================================
-   TRANSITIONS & ANIMATIONS
+   ANIMATIONS
 ===================================== */
 
 @keyframes logoGlow {
@@ -238,7 +253,9 @@
   }
 }
 
-/* Smooth scrollbar */
+/* =====================================
+   SCROLLBAR
+===================================== */
 
 .student-main::-webkit-scrollbar,
 .student-sidebar::-webkit-scrollbar {
@@ -252,158 +269,327 @@
 }
 
 /* =====================================
-   TABLET & MOBILE
+   TABLET AND MOBILE
 ===================================== */
 
 @media (max-width: 768px) {
 
   .student-layout {
-    display: flex;
-    flex-direction: column;
-
     height: 100vh;
     height: 100dvh;
-
     overflow: hidden;
   }
 
-  /* Fixed top navigation sidebar */
+  /* Mobile Sidebar Drawer */
 
   .student-sidebar {
-    position: sticky;
+    position: fixed;
     top: 0;
     left: 0;
-    bottom: auto;
+    bottom: 0;
 
-    width: 100%;
-    height: auto;
-    max-height: 190px;
+    width: min(280px, 82vw);
+    height: 100vh;
+    height: 100dvh;
 
-    padding: 10px 12px;
+    padding: 22px 14px;
 
-    overflow-y: auto;
-    overflow-x: hidden;
+    transform: translateX(-100%);
+    visibility: hidden;
 
-    border-bottom: 3px solid #C6A04A;
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s ease;
 
-    z-index: 1000;
-    flex-shrink: 0;
+    z-index: 1200;
+    box-shadow: 5px 0 25px #00000030;
   }
 
+  .student-sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Logo and close button */
+
   .student-logo {
-    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding-bottom: 18px;
   }
 
   .student-logo h2 {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
 
-  .student-logo p {
-    font-size: 11px;
+  .student-sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #ffffff20;
+    color: #ffffff;
+
+    font-size: 18px;
+    cursor: pointer;
   }
 
-  /* Mobile horizontal menu */
+  /* Vertical Mobile Menu */
 
   .student-menu {
-    display: flex;
-    flex-direction: row;
-
-    gap: 8px;
-    margin-top: 10px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    padding-bottom: 6px;
-    flex: none;
-    scrollbar-width: thin;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 22px;
+    overflow: visible;
   }
 
   .student-menu-link {
-    flex-shrink: 0;
-    white-space: nowrap;
-
-    padding: 9px 13px;
-    font-size: 0.82rem;
+    padding: 13px 12px;
+    font-size: 0.9rem;
   }
 
   .student-menu-link:hover,
   .student-menu-link.active {
-    transform: translateY(-2px);
+    transform: translateX(3px);
   }
-
-  /* Logout */
 
   .student-logout {
-    margin-top: 8px;
-    padding: 9px 10px;
-    border-top: 1px solid #ffffff20;
-    font-size: 0.82rem;
+    margin-top: auto;
+    padding: 15px 12px;
   }
 
-  /* Independent content scrolling */
+  /* Background Overlay */
+
+  .student-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.48);
+    border: none;
+
+    z-index: 1100;
+    cursor: pointer;
+  }
+
+  /* Main Area */
 
   .student-main {
     margin-left: 0;
-
     width: 100%;
-    height: auto;
-    min-height: 0;
-
+    height: 100vh;
+    height: 100dvh;
+    min-width: 0;
     flex: 1;
-
-    overflow-y: auto;
-    overflow-x: hidden;
   }
+
+  /* Mobile Topbar */
 
   .student-topbar {
     padding: 12px 15px;
+    gap: 10px;
+    min-height: 58px;
+    box-sizing: border-box;
+  }
+
+  .student-topbar-left {
+    gap: 10px;
   }
 
   .student-topbar h3 {
     font-size: 0.95rem;
   }
 
+  .student-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #e6c26b;
+    border-radius: 7px;
+
+    background: #142D4E;
+    color: #ffffff;
+
+    font-size: 21px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .student-hamburger:hover {
+    background: #1B2E52;
+  }
+
+  .student-welcome {
+    font-size: 0.78rem;
+    text-align: right;
+  }
+
+  /* Mobile Content */
+
   .student-content {
     padding: 14px 14px 22px;
+    width: 100%;
+  }
+
+  .student-breadcrumb {
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
 }
 
-/* Small Mobile */
+/* =====================================
+   SMALL MOBILE
+===================================== */
 
 @media (max-width: 480px) {
 
-  .student-sidebar {
-    max-height: 165px;
-    padding: 8px 10px;
-  }
-
-  .student-logo h2 {
-    font-size: 1rem;
-  }
-
-  .student-menu-link {
-    padding: 8px 11px;
-    font-size: 0.78rem;
-  }
-
   .student-topbar {
-    padding: 10px 12px;
+    padding: 10px 11px;
+    min-height: 54px;
+  }
+
+  .student-topbar h3 {
+    font-size: 0.86rem;
+  }
+
+  .student-topbar-left {
+    gap: 8px;
+  }
+
+  .student-hamburger {
+    width: 35px;
+    height: 35px;
+    font-size: 19px;
+  }
+
+  .student-welcome {
+    font-size: 0.7rem;
+    max-width: 125px;
   }
 
   .student-content {
     padding: 12px 10px 20px;
   }
+
+  .student-sidebar {
+    width: min(270px, 85vw);
+  }
 }
 
-/* Reduced motion accessibility */
+/* =====================================
+   EXTRA SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+
+  .student-topbar h3 {
+    font-size: 0.78rem;
+  }
+
+  .student-welcome {
+    font-size: 0.65rem;
+    max-width: 105px;
+  }
+
+  .student-content {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .student-layout *,
   .student-layout *::before,
   .student-layout *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================
+   FINAL STUDENT LAYOUT IMPROVEMENTS
+===================================== */
+
+/* Prevent flex children from causing overflow */
+.student-topbar-left,
+.student-topbar,
+.student-main,
+.student-content {
+  min-width: 0;
+}
+
+/* Prevent long text from breaking layout */
+.student-topbar h3,
+.student-welcome {
+  overflow-wrap: anywhere;
+}
+
+/* Better mobile sidebar scrolling */
+@media (max-width: 768px) {
+  .student-sidebar {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .student-sidebar-close,
+  .student-hamburger {
+    flex-shrink: 0;
+    min-width: 38px;
+    min-height: 38px;
+  }
+
+  .student-menu-link,
+  .student-logout {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .student-topbar-left {
+    flex: 1;
+  }
+
+  .student-topbar h3 {
+    min-width: 0;
+  }
+
+  .student-welcome {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+}
+
+/* Extra-small screens */
+@media (max-width: 360px) {
+  .student-topbar {
+    gap: 6px;
+  }
+
+  .student-topbar-left {
+    gap: 6px;
+  }
+
+  .student-welcome {
+    max-width: 90px;
   }
 }

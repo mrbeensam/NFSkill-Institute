@@ -8,14 +8,17 @@ import {
   FaClipboardList,
   FaSignOutAlt,
   FaUserGraduate,
-  FaTasks,
+  FaBars,
+  FaTimes,
 } from "react-icons/fa";
 
 import "./AdminLayout.css";
 
 const AdminLayout = () => {
   const navigate = useNavigate();
+
   const [admin, setAdmin] = useState(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("nfskills_admin_token");
@@ -35,99 +38,181 @@ const AdminLayout = () => {
     }
   }, [navigate]);
 
+  // Close sidebar when mobile navigation is selected
+  const closeSidebar = () => {
+    setIsSidebarOpen(false);
+  };
+
+  // Close sidebar using Escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        closeSidebar();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const handleLogout = () => {
     localStorage.removeItem("nfskills_admin_token");
     localStorage.removeItem("nfskills_admin");
 
+    setIsSidebarOpen(false);
     navigate("/admin-login", { replace: true });
   };
 
   return (
     <div className="admin-layout">
+
+      {/* Mobile Sidebar Overlay */}
+      {isSidebarOpen && (
+        <button
+          type="button"
+          className="admin-sidebar-overlay"
+          onClick={closeSidebar}
+          aria-label="Close navigation menu"
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="admin-sidebar">
+      <aside
+        id="admin-sidebar"
+        className={`admin-sidebar ${
+          isSidebarOpen ? "sidebar-open" : ""
+        }`}
+      >
         <div className="admin-sidebar-brand">
-          <span className="admin-sidebar-tag">NFskills LMS</span>
-          <h2>Admin Panel</h2>
+
+          <div className="admin-sidebar-brand-top">
+            <div>
+              <span className="admin-sidebar-tag">
+                NFskills LMS
+              </span>
+
+              <h2>Admin Panel</h2>
+            </div>
+
+            {/* Mobile Close Button */}
+            <button
+              type="button"
+              className="admin-sidebar-close"
+              onClick={closeSidebar}
+              aria-label="Close sidebar"
+            >
+              <FaTimes />
+            </button>
+          </div>
+
         </div>
 
         <nav className="admin-nav">
+
           <NavLink
             to="/admin/dashboard"
+            end
+            onClick={closeSidebar}
             className={({ isActive }) =>
               isActive ? "admin-nav-link active" : "admin-nav-link"
             }
           >
-            <FaTachometerAlt /> Dashboard
+            <FaTachometerAlt />
+            <span>Dashboard</span>
           </NavLink>
 
           <NavLink
             to="/admin/courses"
+            onClick={closeSidebar}
             className={({ isActive }) =>
               isActive ? "admin-nav-link active" : "admin-nav-link"
             }
           >
-            <FaBookOpen /> Courses
+            <FaBookOpen />
+            <span>Courses</span>
           </NavLink>
 
           <NavLink
             to="/admin/batches"
+            onClick={closeSidebar}
             className={({ isActive }) =>
               isActive ? "admin-nav-link active" : "admin-nav-link"
             }
           >
-            <FaClipboardList /> Batches
+            <FaClipboardList />
+            <span>Batches</span>
           </NavLink>
 
-          {/* Assignments */}
-          <NavLink
-            to="/admin/assignments"
-            className={({ isActive }) =>
-              isActive ? "admin-nav-link active" : "admin-nav-link"
-            }
-          >
-            <FaTasks /> Assignments
-          </NavLink>
-
-          {/* Manage Students */}
           <NavLink
             to="/admin/students"
+            onClick={closeSidebar}
             className={({ isActive }) =>
               isActive ? "admin-nav-link active" : "admin-nav-link"
             }
           >
-            <FaUserGraduate /> Manage Students
+            <FaUserGraduate />
+            <span>Manage Students</span>
           </NavLink>
+
         </nav>
 
+        {/* Logout */}
         <button
           type="button"
           className="admin-sidebar-logout"
           onClick={handleLogout}
         >
-          <FaSignOutAlt /> Logout
+          <FaSignOutAlt />
+          <span>Logout</span>
         </button>
+
       </aside>
 
       {/* Main Area */}
       <div className="admin-main-area">
-        <header className="admin-topbar">
-          <div>
-            <h1 className="admin-topbar-title">
-              NFskills Admin Console
-            </h1>
 
-            <small className="admin-topbar-user">
-              {admin?.email || "admin@nfskills.in"} (
-              {admin?.role || "admin"})
-            </small>
+        {/* Topbar */}
+        <header className="admin-topbar">
+
+          <div className="admin-topbar-left">
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              className="admin-mobile-menu-btn"
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={isSidebarOpen}
+              aria-controls="admin-sidebar"
+            >
+              <FaBars />
+            </button>
+
+            <div>
+              <h1 className="admin-topbar-title">
+                NFskills Admin Console
+              </h1>
+
+              <small className="admin-topbar-user">
+                {admin?.email || "admin@nfskills.in"} (
+                {admin?.role || "admin"})
+              </small>
+            </div>
+
           </div>
+
         </header>
 
+        {/* Page Content */}
         <main className="admin-content">
           <Outlet />
         </main>
+
       </div>
+
     </div>
   );
 };

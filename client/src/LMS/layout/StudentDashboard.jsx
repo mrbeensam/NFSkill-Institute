@@ -41,15 +41,12 @@ function StudentDashboard() {
   // FETCH ATTENDANCE FROM DATABASE
   const fetchAttendanceSummary = async (token) => {
     try {
-      const response = await fetch(
-        `${ATTENDANCE_API}/my`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await fetch(`${ATTENDANCE_API}/my`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
 
@@ -85,7 +82,6 @@ function StudentDashboard() {
         loaded: true,
         error: false,
       });
-
     } catch (err) {
       console.error("Attendance Dashboard Error:", err);
 
@@ -177,11 +173,10 @@ function StudentDashboard() {
         )
       );
 
-      // Fetch attendance independently
       await fetchAttendanceSummary(token);
-
     } catch (err) {
       console.error("Dashboard Error:", err);
+
       setError(
         err.message || "Unable to load dashboard."
       );
@@ -232,6 +227,7 @@ function StudentDashboard() {
       <div className="student-dashboard">
         <h2>Unable to load dashboard</h2>
         <p>{error}</p>
+
         <button onClick={fetchDashboardData}>
           Try Again
         </button>
@@ -246,10 +242,11 @@ function StudentDashboard() {
 
       {/* WELCOME SECTION */}
       <div className="dashboard-welcome">
-        <div>
+        <div className="dashboard-welcome-text">
           <h1>
             Welcome {student?.name || "Student"}! 👋
           </h1>
+
           <p>
             Continue your learning journey and achieve your goals.
           </p>
@@ -261,10 +258,17 @@ function StudentDashboard() {
       {/* DASHBOARD STATISTICS */}
       <div className="dashboard-stats">
 
+        {/* MY COURSES */}
         <div
           className="dashboard-card"
           onClick={() => navigate("/student/my-courses")}
-          style={{ cursor: "pointer" }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              navigate("/student/my-courses");
+            }
+          }}
         >
           <span>📚</span>
           <h3>My Courses</h3>
@@ -272,10 +276,17 @@ function StudentDashboard() {
           <p>Enrolled Courses</p>
         </div>
 
+        {/* VIDEO LECTURES */}
         <div
           className="dashboard-card"
           onClick={() => navigate("/student/video-lectures")}
-          style={{ cursor: "pointer" }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              navigate("/student/video-lectures");
+            }
+          }}
         >
           <span>🎥</span>
           <h3>Video Lectures</h3>
@@ -283,11 +294,17 @@ function StudentDashboard() {
           <p>Available Lectures</p>
         </div>
 
-        {/* ATTENDANCE CARD */}
+        {/* ATTENDANCE */}
         <div
           className="dashboard-card"
           onClick={() => navigate("/student/attendance")}
-          style={{ cursor: "pointer" }}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              navigate("/student/attendance");
+            }
+          }}
         >
           <span>📅</span>
           <h3>Attendance</h3>
@@ -307,18 +324,6 @@ function StudentDashboard() {
               ? "Unable to load attendance"
               : `${attendance.present} Present / ${attendance.total} Classes`}
           </p>
-        </div>
-
-        {/* ASSIGNMENTS CARD */}
-        <div
-          className="dashboard-card"
-          onClick={() => navigate("/student/assignments")}
-          style={{ cursor: "pointer" }}
-        >
-          <span>📝</span>
-          <h3>Assignments</h3>
-          <h2>--</h2>
-          <p>Assignment integration pending</p>
         </div>
 
       </div>

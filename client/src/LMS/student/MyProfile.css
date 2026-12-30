@@ -9,7 +9,39 @@
   gap: 20px;
   width: 100%;
   box-sizing: border-box;
+  animation: profilePageEnter 0.6s ease both;
 }
+
+@keyframes profilePageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes profileFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes profileFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ========================================
+   PROFILE HEADER
+======================================== */
 
 .profile-header {
   display: flex;
@@ -21,6 +53,12 @@
   color: #ffffff;
   padding: 20px 24px;
   border-radius: 12px;
+  animation: profileFadeUp 0.6s ease both;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.profile-header:hover {
+  box-shadow: 0 8px 22px rgba(20, 45, 78, 0.14);
 }
 
 .profile-header h2 {
@@ -45,6 +83,20 @@
   box-shadow: 0 4px 14px rgba(22, 36, 66, 0.06);
   box-sizing: border-box;
   width: 100%;
+  animation: profileFadeUp 0.65s ease both;
+  transition: box-shadow 0.3s ease;
+}
+
+.profile-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.profile-card:nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+.profile-card:hover {
+  box-shadow: 0 8px 22px rgba(22, 36, 66, 0.09);
 }
 
 .profile-section-title {
@@ -71,7 +123,15 @@
   flex-direction: column;
   gap: 7px;
   min-width: 0;
+  animation: profileFadeUp 0.5s ease both;
 }
+
+.profile-field:nth-child(1) { animation-delay: 0.05s; }
+.profile-field:nth-child(2) { animation-delay: 0.10s; }
+.profile-field:nth-child(3) { animation-delay: 0.15s; }
+.profile-field:nth-child(4) { animation-delay: 0.20s; }
+.profile-field:nth-child(5) { animation-delay: 0.25s; }
+.profile-field:nth-child(6) { animation-delay: 0.30s; }
 
 .profile-field label,
 .password-field label {
@@ -90,14 +150,18 @@
   color: #142d4e;
   font-size: 14px;
   outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .profile-field input:focus {
   border-color: #c6a04a;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(198, 160, 74, 0.12);
 }
 
 .profile-error {
   color: #dc2626;
+  animation: profileFadeIn 0.3s ease both;
 }
 
 /* ========================================
@@ -113,6 +177,7 @@
   align-items: center;
   gap: 14px;
   margin-bottom: 25px;
+  animation: profileFadeUp 0.5s ease both;
 }
 
 .password-icon {
@@ -126,6 +191,12 @@
   color: #c6a04a;
   border-radius: 10px;
   font-size: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.password-icon:hover {
+  transform: translateY(-3px) rotate(-5deg);
+  box-shadow: 0 6px 14px rgba(20, 45, 78, 0.2);
 }
 
 .password-section-header h3 {
@@ -159,7 +230,12 @@
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  animation: profileFadeUp 0.5s ease both;
 }
+
+.password-field:nth-child(1) { animation-delay: 0.08s; }
+.password-field:nth-child(2) { animation-delay: 0.16s; }
+.password-field:nth-child(3) { animation-delay: 0.24s; }
 
 .password-input-wrapper {
   position: relative;
@@ -176,11 +252,13 @@
   background: #ffffff;
   color: #142d4e;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .password-input-wrapper input:focus {
   border-color: #c6a04a;
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px rgba(198, 160, 74, 0.12);
 }
 
 .password-input-wrapper input::placeholder {
@@ -194,6 +272,12 @@
   transform: translateY(-50%);
   color: #64748b;
   font-size: 14px;
+  transition: color 0.25s ease;
+  pointer-events: none;
+}
+
+.password-input-wrapper:focus-within .password-input-icon {
+  color: #c6a04a;
 }
 
 .password-eye-btn {
@@ -207,10 +291,16 @@
   cursor: pointer;
   font-size: 15px;
   padding: 5px;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .password-eye-btn:hover {
   color: #142d4e;
+  transform: translateY(-50%) scale(1.12);
+}
+
+.password-eye-btn:active {
+  transform: translateY(-50%) scale(0.92);
 }
 
 /* ========================================
@@ -221,6 +311,7 @@
   font-size: 12px;
   color: #64748b;
   margin: 16px 0;
+  animation: profileFadeIn 0.4s ease both;
 }
 
 .password-alert {
@@ -229,6 +320,7 @@
   margin-bottom: 18px;
   font-size: 13px;
   line-height: 1.5;
+  animation: profileFadeUp 0.4s ease both;
 }
 
 .password-alert.error {
@@ -257,17 +349,25 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .change-password-btn:hover:not(:disabled) {
   background: #c6a04a;
   color: #142d4e;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(198, 160, 74, 0.2);
+}
+
+.change-password-btn:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.98);
 }
 
 .change-password-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ========================================
@@ -308,5 +408,118 @@
 
   .change-password-btn {
     width: 100%;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-page *,
+  .profile-page *::before,
+  .profile-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   EXTRA PROFILE MOBILE IMPROVEMENTS
+======================================== */
+
+.profile-page,
+.profile-header,
+.profile-card,
+.profile-grid,
+.password-grid,
+.password-section-header {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.profile-header h2,
+.profile-header p,
+.password-section-header h3,
+.password-section-header p,
+.profile-field label,
+.password-field label {
+  overflow-wrap: anywhere;
+}
+
+/* Better input usability on touch devices */
+.profile-field input,
+.password-input-wrapper input {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .profile-page {
+    gap: 15px;
+  }
+
+  .profile-grid,
+  .password-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .profile-header {
+    padding: 15px;
+    gap: 8px;
+  }
+
+  .profile-card {
+    padding: 14px;
+  }
+
+  .password-section-header {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .password-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .password-alert.success {
+    align-items: flex-start;
+  }
+
+  .change-password-btn {
+    min-height: 44px;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+  .profile-header h2 {
+    font-size: 18px;
+  }
+
+  .profile-card {
+    padding: 12px;
+  }
+
+  .password-input-wrapper input {
+    padding-left: 36px;
+    padding-right: 38px;
+  }
+
+  .password-input-icon {
+    left: 10px;
+  }
+
+  .password-eye-btn {
+    right: 8px;
   }
 }

@@ -1,9 +1,3 @@
-
-/* =========================================
-   NFSkills - Manage Students
-   Modern Admin Dashboard Design
-========================================= */
-
 .manage-students {
   width: 100%;
   min-height: 100vh;
@@ -43,8 +37,8 @@
 
 .add-student-btn,
 .student-form button {
-  background: #f58a22;
-  color: #ffffff;
+  background: #c6a04a;
+  color: #142d4e;
   border: none;
   padding: 13px 22px;
   border-radius: 9px;
@@ -52,14 +46,15 @@
   font-size: 14px;
   font-weight: 700;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 10px rgba(245, 138, 34, 0.18);
+  box-shadow: 0 4px 10px rgba(198, 160, 74, 0.18);
 }
 
 .add-student-btn:hover,
 .student-form button:hover {
-  background: #df7412;
+  background: #a98232;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(245, 138, 34, 0.25);
+  box-shadow: 0 6px 15px rgba(169, 130, 50, 0.25);
 }
 
 .add-student-btn:active,
@@ -147,8 +142,8 @@
 .student-form input:focus,
 .student-form select:focus,
 .students-search input:focus {
-  border-color: #f58a22;
-  box-shadow: 0 0 0 3px rgba(245, 138, 34, 0.12);
+  border-color: #c6a04a;
+  box-shadow: 0 0 0 3px rgba(198, 160, 74, 0.14);
 }
 
 .student-form select {
@@ -209,8 +204,8 @@
 }
 
 .students-table th {
-  background: #f1f5fa;
-  color: #52647b;
+  background: #142d4e;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 750;
   text-transform: uppercase;
@@ -227,7 +222,7 @@
 }
 
 .students-table tbody tr:hover td {
-  background: #f8faff;
+  background: #fcf8ed;
 }
 
 .students-table tbody tr:last-child td {
@@ -286,7 +281,7 @@
   gap: 6px;
   margin-top: 20px;
   padding: 11px 17px;
-  background: #eaf0f8;
+  background: #f8f1df;
   border-radius: 8px;
   color: #142d4e;
   font-size: 13px;
@@ -294,7 +289,7 @@
 }
 
 .students-total strong {
-  color: #f58a22;
+  color: #a98232;
   font-size: 16px;
 }
 
@@ -376,8 +371,8 @@
 }
 
 .copy-credentials-btn:hover {
-  background: #f58a22;
-  color: #ffffff;
+  background: #c6a04a;
+  color: #142d4e;
 }
 
 .close-credentials-btn {
@@ -498,7 +493,7 @@
 
 .students-page-label {
   display: inline-block;
-  color: #f58a22;
+  color: #c6a04a;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.3px;
@@ -552,8 +547,8 @@
 }
 
 .inactive-stat .student-stat-icon {
-  background: #fff2e5;
-  color: #dc791b;
+  background: #f8f1df;
+  color: #a98232;
 }
 
 .student-stat-card p {
@@ -609,8 +604,8 @@
 }
 
 .student-result-count {
-  background: #eaf0f8;
-  color: #142d4e;
+  background: #f8f1df;
+  color: #75591e;
   padding: 8px 13px;
   border-radius: 20px;
   font-size: 12px;
@@ -654,15 +649,15 @@
 }
 
 .student-filter-select:focus {
-  border-color: #f58a22;
-  box-shadow: 0 0 0 3px rgba(245, 138, 34, 0.1);
+  border-color: #c6a04a;
+  box-shadow: 0 0 0 3px rgba(198, 160, 74, 0.12);
 }
 
 .clear-student-filters,
 .refresh-students-btn {
-  background: #eef2f7;
-  color: #34465e;
-  border: none;
+  background: #f8f1df;
+  color: #142d4e;
+  border: 1px solid #e8d7a9;
   padding: 11px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -674,6 +669,7 @@
 .clear-student-filters:hover,
 .refresh-students-btn:hover {
   background: #142d4e;
+  border-color: #142d4e;
   color: #ffffff;
 }
 
@@ -688,8 +684,8 @@
 
 .student-course-label {
   display: inline-block;
-  background: #edf3fc;
-  color: #31557e;
+  background: #f8f1df;
+  color: #75591e;
   padding: 6px 10px;
   border-radius: 6px;
   font-size: 12px;
@@ -719,7 +715,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #edf2f8;
+  background: #f8f1df;
   color: #142d4e;
   border-radius: 50%;
   font-size: 25px;
@@ -755,7 +751,7 @@
   color: #142d4e;
 }
 
-/* Form heading */
+/* Form Heading */
 
 .student-form-heading {
   grid-column: 1 / -1;
@@ -834,5 +830,194 @@
 
   .refresh-students-btn {
     width: 100%;
+  }
+}
+
+/* =====================================
+   ACTIVATE / DEACTIVATE BUTTONS
+===================================== */
+
+.activate-student-btn,
+.deactivate-student-btn {
+  border: 1px solid transparent;
+  padding: 8px 13px;
+  margin-right: 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.activate-student-btn {
+  background: #e5f8ed;
+  color: #15803d;
+  border-color: #bbebc9;
+}
+
+.activate-student-btn:hover {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #15803d;
+}
+
+.deactivate-student-btn {
+  background: #f8f1df;
+  color: #75591e;
+  border-color: #e8d7a9;
+}
+
+.deactivate-student-btn:hover {
+  background: #a98232;
+  color: #ffffff;
+  border-color: #a98232;
+}
+
+.activate-student-btn:disabled,
+.deactivate-student-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   EXTRA MOBILE RESPONSIVE IMPROVEMENTS
+===================================== */
+
+/* Prevent content overflow */
+.manage-students,
+.student-directory,
+.student-form,
+.student-credentials {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Better table scrolling on touch devices */
+.students-table-wrapper {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* Touch-friendly buttons */
+.add-student-btn,
+.student-form button,
+.delete-student-btn,
+.activate-student-btn,
+.deactivate-student-btn,
+.copy-credentials-btn,
+.close-credentials-btn,
+.refresh-students-btn,
+.clear-student-filters {
+  min-height: 42px;
+}
+
+/* Tablet and smaller laptop */
+@media (max-width: 900px) {
+  .student-directory {
+    padding: 20px;
+  }
+
+  .students-filter-bar {
+    gap: 10px;
+  }
+
+  .student-filter-select {
+    flex: 1 1 145px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .manage-students {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .student-directory {
+    padding: 14px;
+  }
+
+  .students-table {
+    min-width: 800px;
+  }
+
+  .students-table th,
+  .students-table td {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .activate-student-btn,
+  .deactivate-student-btn {
+    margin: 3px 5px 3px 0;
+  }
+
+  .students-total {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .student-credentials {
+    overflow-wrap: anywhere;
+  }
+
+  .credential-item {
+    min-width: 0;
+  }
+
+  .student-directory-heading h3 {
+    font-size: 17px;
+  }
+
+  .student-stat-card {
+    min-width: 0;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 400px) {
+  .manage-students {
+    padding: 10px;
+  }
+
+  .students-header h2 {
+    font-size: 21px;
+  }
+
+  .student-form {
+    padding: 15px;
+  }
+
+  .student-directory {
+    padding: 12px;
+  }
+
+  .student-stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .student-stat-card h3 {
+    font-size: 21px;
+  }
+
+  .student-credentials {
+    padding: 14px;
+  }
+
+  .students-table {
+    min-width: 760px;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .student-form,
+  .student-stat-card,
+  .add-student-btn,
+  .student-form button,
+  .delete-student-btn {
+    animation: none;
+    transition: none;
   }
 }

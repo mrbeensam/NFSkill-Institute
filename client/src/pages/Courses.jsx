@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Courses.css";
@@ -87,14 +88,22 @@ const coursesData = [
   },
   {
     id: "full-stack",
-    title: "Full stack Developer",
+    title: "Full Stack Developer",
     price: "₹60,000.00",
     category: "Digital product",
     image: "/images/Full-stack.webp",
     shortDesc:
-      "Update this short description for Full Stack Development (currently copied from English Speaking).",
+      "NFskills Institute’s Full Stack Development course provides comprehensive, hands-on training in frontend and backend development, HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB. Build dynamic, responsive, and database-driven web applications while developing the practical skills required to start a successful career in web development.",
     fullDesc: [
-      "Update this full description with your Full Stack Developer syllabus (frontend, backend, databases, and deployment).",
+      "NFskills Institute’s Full Stack Development course is designed to prepare learners to become skilled web developers by providing practical knowledge of both frontend and backend technologies. The course starts with the fundamentals of HTML5, CSS3, and JavaScript, helping students build responsive, interactive, and user-friendly websites.",
+
+      "Students will learn modern frontend development using React.js, including components, props, state management, hooks, routing, and API integration. The backend development module covers Node.js and Express.js, enabling learners to create server-side applications, develop RESTful APIs, and understand how web applications communicate with servers.",
+
+      "The course also covers database management using MongoDB, including database creation, CRUD operations, data handling, and integration with backend applications. Students will gain practical experience in connecting frontend interfaces with backend services and databases to build complete full-stack applications.",
+
+      "Throughout the program, learners work on hands-on exercises, practical assignments, and real-world projects to strengthen their programming logic, problem-solving abilities, and development skills. They will also understand essential concepts such as authentication, application security, Git, GitHub, and website deployment.",
+
+      "After completing this course, students will have the technical foundation and practical experience required to explore career opportunities such as Full Stack Developer, Frontend Developer, Backend Developer, and Web Developer.",
     ],
   },
   {
@@ -184,6 +193,7 @@ const Courses = () => {
                 >
                   View Details
                 </button>
+
                 <button
                   className="btn-primary"
                   onClick={() => handleEnroll(course)}
@@ -209,25 +219,33 @@ const Courses = () => {
             >
               ×
             </button>
+
             <img
               src={selectedCourse.image}
               alt={selectedCourse.title}
               className="modal-image"
             />
+
             <div className="modal-body">
               <div className="modal-header-row">
                 <h2>{selectedCourse.title}</h2>
-                <span className="course-price">{selectedCourse.price}</span>
+                <span className="course-price">
+                  {selectedCourse.price}
+                </span>
               </div>
+
               <p className="modal-category">
                 Category: {selectedCourse.category} | Reviews (0)
               </p>
+
               <h3>Description</h3>
+
               {selectedCourse.fullDesc.map((paragraph, index) => (
                 <p key={index} className="modal-text">
                   {paragraph}
                 </p>
               ))}
+
               <button
                 className="btn-primary modal-enroll-btn"
                 onClick={() => handleEnroll(selectedCourse)}

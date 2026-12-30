@@ -22,7 +22,6 @@ import StudentDashboard from "./LMS/layout/StudentDashboard";
 import MyCourses from "./LMS/student/MyCourses";
 import VideoLectures from "./LMS/student/VideoLectures";
 import Attendance from "./LMS/student/Attendance";
-import Assignments from "./LMS/student/Assignments";
 import MyProfile from "./LMS/student/MyProfile";
 import StudentProtectedRoute from "./LMS/student/StudentProtectedRoute";
 import ChangePassword from "./LMS/student/ChangePassword";
@@ -33,7 +32,6 @@ import AdminDashboard from "./LMS/admin/AdminDashboard";
 import CoursesAdmin from "./LMS/admin/Courses";
 import Batches from "./LMS/admin/Batches";
 import ManageStudents from "./LMS/admin/ManageStudents";
-import AssignmentsAdmin from "./LMS/admin/Assignments";
 
 import "./App.css";
 
@@ -112,8 +110,6 @@ function App() {
 
             <Route path="attendance" element={<Attendance />} />
 
-            <Route path="assignments" element={<Assignments />} />
-
             <Route path="profile" element={<MyProfile />} />
 
             <Route
@@ -138,11 +134,6 @@ function App() {
             <Route path="courses" element={<CoursesAdmin />} />
 
             <Route path="batches" element={<Batches />} />
-
-            <Route
-              path="assignments"
-              element={<AssignmentsAdmin />}
-            />
 
             <Route
               path="students"

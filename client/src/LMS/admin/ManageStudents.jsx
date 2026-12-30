@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import "./ManageStudents.css";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/student-auth`;
-const BATCH_API_URL = `${import.meta.env.VITE_API_URL}/api/batches`;
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/student-auth`;
+const BATCH_API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/batches`;
 
 const courses = [
   "AWS",
@@ -30,6 +30,7 @@ const ManageStudents = () => {
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingBatches, setLoadingBatches] = useState(false);
+  const [updatingStatus, setUpdatingStatus] = useState(null);
 
   const [error, setError] = useState("");
   const [credentials, setCredentials] = useState(null);
@@ -62,7 +63,6 @@ const ManageStudents = () => {
     (student) => getStudentStatus(student) === "inactive"
   ).length;
 
-  // Reset form
   const resetForm = () => {
     setFormData({
       name: "",
@@ -97,7 +97,7 @@ const ManageStudents = () => {
     }
   };
 
-  // Fetch Existing Batches from Database
+  // Fetch Batches
   const fetchBatches = async () => {
     try {
       setLoadingBatches(true);
@@ -113,7 +113,6 @@ const ManageStudents = () => {
         throw new Error(data.message || "Unable to fetch batches.");
       }
 
-      // Your batchRoutes GET API returns an array.
       setBatches(Array.isArray(data) ? data : data.batches || []);
     } catch (err) {
       setBatches([]);
@@ -135,13 +134,10 @@ const ManageStudents = () => {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
-
-      // Reset selected batch when course changes
       ...(name === "course" ? { batch: "" } : {}),
     }));
   };
 
-  // Show batches matching selected course
   const availableBatches = batches.filter((batch) => {
     return (
       !formData.course ||
@@ -185,6 +181,54 @@ const ManageStudents = () => {
       setError(err.message || "Student creation failed.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  // Activate / Deactivate Student
+  const handleStatusChange = async (student) => {
+    const id = student._id || student.id;
+    const currentStatus = getStudentStatus(student);
+    const newStatus =
+      currentStatus === "active" ? "Inactive" : "Active";
+
+    const action = newStatus === "Active" ? "activate" : "deactivate";
+
+    const confirmed = window.confirm(
+      `Are you sure you want to ${action} ${student.name}'s account?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setUpdatingStatus(id);
+      setError("");
+
+      const response = await fetch(
+        `${API_URL}/admin/students/${id}/status`,
+        {
+          method: "PATCH",
+          headers: getHeaders(),
+          body: JSON.stringify({ status: newStatus }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to update student status.");
+      }
+
+      setStudents((prev) =>
+        prev.map((item) =>
+          (item._id || item.id) === id
+            ? { ...item, status: data.student?.status || newStatus }
+            : item
+        )
+      );
+    } catch (err) {
+      setError(err.message || "Unable to update student status.");
+    } finally {
+      setUpdatingStatus(null);
     }
   };
 
@@ -297,9 +341,7 @@ const ManageStudents = () => {
           onClick={() => {
             setShowForm(!showForm);
             setError("");
-            if (!showForm) {
-              fetchBatches();
-            }
+            if (!showForm) fetchBatches();
           }}
         >
           {showForm ? "✕ Close Form" : "+ Add New Student"}
@@ -310,9 +352,7 @@ const ManageStudents = () => {
       <div className="student-stats-grid">
 
         <div className="student-stat-card total-stat">
-          <div className="student-stat-icon">
-            <span>♙</span>
-          </div>
+          <div className="student-stat-icon"><span>♙</span></div>
           <div>
             <p>Total Students</p>
             <h3>{students.length}</h3>
@@ -321,9 +361,7 @@ const ManageStudents = () => {
         </div>
 
         <div className="student-stat-card active-stat">
-          <div className="student-stat-icon">
-            <span>✓</span>
-          </div>
+          <div className="student-stat-icon"><span>✓</span></div>
           <div>
             <p>Active Students</p>
             <h3>{activeStudents}</h3>
@@ -332,9 +370,7 @@ const ManageStudents = () => {
         </div>
 
         <div className="student-stat-card inactive-stat">
-          <div className="student-stat-icon">
-            <span>Ⅱ</span>
-          </div>
+          <div className="student-stat-icon"><span>Ⅱ</span></div>
           <div>
             <p>Inactive Students</p>
             <h3>{inactiveStudents}</h3>
@@ -345,11 +381,7 @@ const ManageStudents = () => {
       </div>
 
       {/* Error */}
-      {error && (
-        <div className="student-error">
-          {error}
-        </div>
-      )}
+      {error && <div className="student-error">{error}</div>}
 
       {/* Add Student Form */}
       {showForm && (
@@ -395,7 +427,6 @@ const ManageStudents = () => {
               required
             >
               <option value="">Select Student Course</option>
-
               {courses.map((course) => (
                 <option key={course} value={course}>
                   {course}
@@ -404,10 +435,8 @@ const ManageStudents = () => {
             </select>
           </div>
 
-          {/* Dynamic Batch Dropdown */}
           <div className="form-group">
             <label>Select Batch</label>
-
             <select
               name="batch"
               value={formData.batch}
@@ -424,10 +453,7 @@ const ManageStudents = () => {
               </option>
 
               {availableBatches.map((batch) => (
-                <option
-                  key={batch._id}
-                  value={batch.name}
-                >
+                <option key={batch._id} value={batch.name}>
                   {batch.name} ({batch.course})
                 </option>
               ))}
@@ -446,11 +472,7 @@ const ManageStudents = () => {
           <button
             type="submit"
             className="add-student-btn"
-            disabled={
-              saving ||
-              loadingBatches ||
-              !formData.batch
-            }
+            disabled={saving || loadingBatches || !formData.batch}
           >
             {saving ? "Creating Student..." : "Create Student"}
           </button>
@@ -462,7 +484,6 @@ const ManageStudents = () => {
       {credentials && (
         <div className="student-credentials">
           <h3>✓ Student Created Successfully!</h3>
-
           <p>Share these login details with the student.</p>
 
           <div className="credential-item">
@@ -536,7 +557,6 @@ const ManageStudents = () => {
             onChange={(e) => setCourseFilter(e.target.value)}
           >
             <option value="All Courses">All Courses</option>
-
             {courses.map((course) => (
               <option key={course} value={course}>
                 {course}
@@ -599,52 +619,72 @@ const ManageStudents = () => {
                   </td>
                 </tr>
               ) : (
-                filteredStudents.map((student, index) => (
-                  <tr key={student._id || student.id}>
-                    <td>{index + 1}</td>
+                filteredStudents.map((student, index) => {
+                  const studentId = student._id || student.id;
+                  const isActive = getStudentStatus(student) === "active";
 
-                    <td>
-                      <strong className="student-name-cell">
-                        {student.name || "-"}
-                      </strong>
-                    </td>
+                  return (
+                    <tr key={studentId}>
+                      <td>{index + 1}</td>
 
-                    <td>{student.username || "-"}</td>
+                      <td>
+                        <strong className="student-name-cell">
+                          {student.name || "-"}
+                        </strong>
+                      </td>
 
-                    <td>{student.email || "-"}</td>
+                      <td>{student.username || "-"}</td>
+                      <td>{student.email || "-"}</td>
 
-                    <td>
-                      <span className="student-course-label">
-                        {student.course || "-"}
-                      </span>
-                    </td>
+                      <td>
+                        <span className="student-course-label">
+                          {student.course || "-"}
+                        </span>
+                      </td>
 
-                    <td>{student.batch || "-"}</td>
+                      <td>{student.batch || "-"}</td>
 
-                    <td>
-                      <span
-                        className={`student-status ${
-                          getStudentStatus(student) === "inactive"
-                            ? "inactive"
-                            : ""
-                        }`}
-                      >
-                        {student.status || "Active"}
-                      </span>
-                    </td>
+                      <td>
+                        <span
+                          className={`student-status ${
+                            !isActive ? "inactive" : ""
+                          }`}
+                        >
+                          {isActive ? "Active" : "Inactive"}
+                        </span>
+                      </td>
 
-                    <td>
-                      <button
-                        className="delete-student-btn"
-                        onClick={() =>
-                          handleDelete(student._id || student.id)
-                        }
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
-                ))
+                      <td>
+                        <div className="student-action-buttons">
+                          <button
+                            type="button"
+                            className={
+                              isActive
+                                ? "deactivate-student-btn"
+                                : "activate-student-btn"
+                            }
+                            onClick={() => handleStatusChange(student)}
+                            disabled={updatingStatus === studentId}
+                          >
+                            {updatingStatus === studentId
+                              ? "Updating..."
+                              : isActive
+                              ? "Deactivate"
+                              : "Activate"}
+                          </button>
+
+                          <button
+                            type="button"
+                            className="delete-student-btn"
+                            onClick={() => handleDelete(studentId)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
 
