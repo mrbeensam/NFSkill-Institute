@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import {
   FaPhoneAlt,
@@ -18,39 +19,52 @@ const Contact = () => {
     phone: "",
     message: "",
   });
+
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  // scroll par slide in / slide out
   useEffect(() => {
     const items = document.querySelectorAll(
       ".contact-header, .contact-info-card, .contact-form-panel"
     );
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) =>
-        e.target.classList.toggle("show", e.isIntersecting)
-      );
+      entries.forEach((entry) => {
+        entry.target.classList.toggle(
+          "show",
+          entry.isIntersecting
+        );
+      });
     });
-    items.forEach((el) => {
-      el.classList.add("reveal");
-      observer.observe(el);
+
+    items.forEach((element) => {
+      element.classList.add("reveal");
+      observer.observe(element);
     });
+
     return () => observer.disconnect();
   }, []);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
-    if (name === "message" && value.length > MAX_MESSAGE_LENGTH) {
+    if (
+      name === "message" &&
+      value.length > MAX_MESSAGE_LENGTH
+    ) {
       return;
     }
 
-    setFormData({ ...formData, [name]: value });
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }));
+
     setError("");
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     setError("");
 
     if (!formData.email.trim()) {
@@ -74,32 +88,41 @@ const Contact = () => {
       phone: "",
       message: "",
     });
+
     setSubmitted(false);
     setError("");
   };
 
   return (
-    <section className="contact-page">
+    <section className="contact-page" id="contact">
       <div className="contact-header">
-        <span className="contact-kicker">Contact For Any Query</span>
+        <span className="contact-kicker">
+          Contact For Any Query
+        </span>
+
         <h1>Get In Touch</h1>
+
         <p>
-          Advance your IT career with NFSkills! Learn Cyber Security, Azure,
-          AWS, Linux, and more from experts. Gain practical skills and hands-on
-          experience. Contact us today to start your journey toward success!
+          Advance your IT career with NFSkills! Learn Cyber
+          Security, Azure, AWS, Linux, and more from experts.
+          Gain practical skills and hands-on experience.
+          Contact us today to start your journey toward success!
         </p>
       </div>
 
       <div className="contact-container">
-        {/* Left Info Cards */}
+        {/* Contact Information */}
         <div className="contact-info-panel">
           <div className="contact-info-card">
             <div className="contact-icon">
               <FaMapMarkerAlt />
             </div>
+
             <div>
               <h3>Office</h3>
-              <p>Beside Noor Masjid, Cheeta Champ, Mumbai, India</p>
+              <p>
+                Beside Noor Masjid, Cheeta Champ, Mumbai, India
+              </p>
             </div>
           </div>
 
@@ -107,10 +130,13 @@ const Contact = () => {
             <div className="contact-icon">
               <FaPhoneAlt />
             </div>
+
             <div>
               <h3>Mobile</h3>
               <p>
-                <a href="tel:+919594073820">+91 95940 73820</a>
+                <a href="tel:+919594073820">
+                  +91 95940 73820
+                </a>
               </p>
             </div>
           </div>
@@ -119,28 +145,39 @@ const Contact = () => {
             <div className="contact-icon">
               <FaEnvelope />
             </div>
+
             <div>
               <h3>Email</h3>
               <p>
-                <a href="mailto:nfskillsd@gmail.com">nfskillsd@gmail.com</a>
+                <a href="mailto:nfskillsd@gmail.com">
+                  nfskillsd@gmail.com
+                </a>
               </p>
             </div>
           </div>
         </div>
 
-        {/* Right Form Panel */}
+        {/* Contact Form */}
         <div className="contact-form-panel">
-          {error && <div className="contact-alert error">{error}</div>}
+          {error && (
+            <div className="contact-alert error">
+              {error}
+            </div>
+          )}
 
           {submitted ? (
             <div className="contact-success-box">
               <FaCheckCircle className="success-icon" />
+
               <h3>Thank You!</h3>
+
               <p>
-                Thanks, <strong>{formData.firstName}</strong>. Your inquiry has
-                been submitted. Our team will contact you soon at{" "}
+                Thanks, <strong>{formData.firstName}</strong>.
+                Your inquiry has been submitted. Our team will
+                contact you soon at{" "}
                 <strong>{formData.email}</strong>.
               </p>
+
               <button
                 type="button"
                 className="contact-submit-btn"
@@ -150,10 +187,16 @@ const Contact = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="contact-form">
+            <form
+              onSubmit={handleSubmit}
+              className="contact-form"
+            >
               <div className="contact-row">
                 <div className="contact-field">
-                  <label htmlFor="firstName">First Name</label>
+                  <label htmlFor="firstName">
+                    First Name
+                  </label>
+
                   <input
                     id="firstName"
                     type="text"
@@ -165,7 +208,10 @@ const Contact = () => {
                 </div>
 
                 <div className="contact-field">
-                  <label htmlFor="lastName">Last Name</label>
+                  <label htmlFor="lastName">
+                    Last Name
+                  </label>
+
                   <input
                     id="lastName"
                     type="text"
@@ -179,8 +225,10 @@ const Contact = () => {
 
               <div className="contact-field">
                 <label htmlFor="email">
-                  Email Address <span className="required-star">*</span>
+                  Email Address{" "}
+                  <span className="required-star">*</span>
                 </label>
+
                 <input
                   id="email"
                   type="email"
@@ -193,9 +241,15 @@ const Contact = () => {
               </div>
 
               <div className="contact-field">
-                <label htmlFor="phone">Phone Number</label>
+                <label htmlFor="phone">
+                  Phone Number
+                </label>
+
                 <div className="phone-input-wrapper">
-                  <span className="country-code">India +91</span>
+                  <span className="country-code">
+                    India +91
+                  </span>
+
                   <input
                     id="phone"
                     type="tel"
@@ -209,11 +263,15 @@ const Contact = () => {
 
               <div className="contact-field">
                 <div className="label-with-counter">
-                  <label htmlFor="message">Message</label>
+                  <label htmlFor="message">
+                    Message
+                  </label>
+
                   <span className="char-counter">
                     {formData.message.length} / {MAX_MESSAGE_LENGTH}
                   </span>
                 </div>
+
                 <textarea
                   id="message"
                   name="message"
@@ -225,7 +283,10 @@ const Contact = () => {
                 />
               </div>
 
-              <button type="submit" className="contact-submit-btn">
+              <button
+                type="submit"
+                className="contact-submit-btn"
+              >
                 <FaPaperPlane /> Submit
               </button>
             </form>

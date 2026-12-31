@@ -1,7 +1,9 @@
+
 import "./Home.css";
+
 function Home() {
   return (
-    <>
+    <section className="home-page">
       {/* Hero Section */}
       <section className="hero" id="home">
         <div className="hero-content">
@@ -22,11 +24,11 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="/courses" className="primary-btn">
+            <a href="/#courses" className="primary-btn">
               Explore Courses →
             </a>
 
-            <a href="/about" className="secondary-btn">
+            <a href="/#about" className="secondary-btn">
               Discover More
             </a>
           </div>
@@ -49,84 +51,7 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {/* About Introduction */}
-      <section className="about-section" id="about">
-        <div className="about-heading">
-          <span>WHO WE ARE</span>
-          <h2>
-            About <span>NFskills</span>
-          </h2>
-          <p>
-            Quality Education. Practical Skills. Better Opportunities.
-          </p>
-        </div>
-
-        <div className="about-content">
-          <div className="about-description">
-            <h3>Our Mission</h3>
-
-            <p>
-              Our mission is to provide high-quality, practical
-              education that bridges the gap between theory
-              and real-world application.
-            </p>
-
-            <p>
-              Whether you're looking to develop expertise in
-              any course, NFskills offers a comprehensive
-              range of courses designed to meet the demands
-              of the modern workplace.
-            </p>
-          </div>
-
-          <div className="about-image">
-            <img
-              src="/images/home2.avif"
-              alt="Students working and learning together"
-            />
-          </div>
-        </div>
-
-        <div className="about-features">
-          <div className="feature-card">
-            <span>👨‍🏫</span>
-            <h3>Skilled Instructors</h3>
-            <p>Learn with guidance from skilled instructors.</p>
-          </div>
-
-          <div className="feature-card">
-            <span>🏅</span>
-            <h3>Certification</h3>
-            <p>Get certificates after completing your courses.</p>
-          </div>
-
-          <div className="feature-card">
-            <span>🕒</span>
-            <h3>Flexible Learning</h3>
-            <p>Learning options designed around your needs.</p>
-          </div>
-
-          <div className="feature-card">
-            <span>💻</span>
-            <h3>Hands-On Training</h3>
-            <p>Develop practical skills through training.</p>
-          </div>
-
-          <div className="feature-card">
-            <span>🚀</span>
-            <h3>Career Support</h3>
-            <p>Get support as you prepare for your career.</p>
-          </div>
-
-          <div className="feature-card">
-            <span>📚</span>
-            <h3>Latest Study Material</h3>
-            <p>Access updated learning resources.</p>
-          </div>
-        </div>
-      </section>
-    </>
+    </section>
   );
 }
 

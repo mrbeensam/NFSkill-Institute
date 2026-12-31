@@ -56,7 +56,7 @@ const coursesData = [
     fullDesc: [
       "NFskills Institute’s Cybersecurity course is designed to prepare learners for the challenges of protecting modern digital systems against evolving cyber threats. Through hands-on training and real-world scenarios, students gain expertise in threat detection techniques, network and endpoint security, vulnerability assessment, and risk management strategies.",
       "The course focuses on practical skills required to identify, prevent, and respond to cyberattacks while ensuring the confidentiality, integrity, and availability of digital assets. Learners also explore security best practices, incident response planning, and compliance fundamentals used by organizations worldwide.",
-      "This program equips you with in-demand cybersecurity skills and prepares you for career opportunities such as Security Analyst, SOC Analyst, or Cybersecurity Support Specialist.",
+      "This program equips learners with in-demand cybersecurity skills and prepares them for career opportunities such as Security Analyst, SOC Analyst, or Cybersecurity Support Specialist.",
     ],
   },
   {
@@ -66,7 +66,7 @@ const coursesData = [
     category: "Digital product",
     image: "/images/dm.webp",
     shortDesc:
-      "NFskills Institute’s Digital Marketing course offers hands-on training in SEO, social media marketing, content creation, and analytics, equipping you with practical skills to promote brands effectively and build a successful career in digital marketing.",
+      "NFskills Institute’s Digital Marketing course offers hands-on training in SEO, social media marketing, content creation, and analytics, equipping learners with practical skills to promote brands effectively and build a successful career in digital marketing.",
     fullDesc: [
       "NFskills Institute’s Digital Marketing course is designed to provide learners with comprehensive, industry-relevant skills required to succeed in today’s competitive online marketplace. The program covers essential areas such as search engine optimization (SEO), social media marketing, content strategy, email marketing, paid advertising, and performance analytics.",
       "Through hands-on projects and real-world case studies, students learn how to create impactful digital campaigns, optimize online visibility, engage target audiences, and analyze data to improve marketing performance.",
@@ -96,13 +96,9 @@ const coursesData = [
       "NFskills Institute’s Full Stack Development course provides comprehensive, hands-on training in frontend and backend development, HTML, CSS, JavaScript, React.js, Node.js, Express.js, and MongoDB. Build dynamic, responsive, and database-driven web applications while developing the practical skills required to start a successful career in web development.",
     fullDesc: [
       "NFskills Institute’s Full Stack Development course is designed to prepare learners to become skilled web developers by providing practical knowledge of both frontend and backend technologies. The course starts with the fundamentals of HTML5, CSS3, and JavaScript, helping students build responsive, interactive, and user-friendly websites.",
-
       "Students will learn modern frontend development using React.js, including components, props, state management, hooks, routing, and API integration. The backend development module covers Node.js and Express.js, enabling learners to create server-side applications, develop RESTful APIs, and understand how web applications communicate with servers.",
-
       "The course also covers database management using MongoDB, including database creation, CRUD operations, data handling, and integration with backend applications. Students will gain practical experience in connecting frontend interfaces with backend services and databases to build complete full-stack applications.",
-
       "Throughout the program, learners work on hands-on exercises, practical assignments, and real-world projects to strengthen their programming logic, problem-solving abilities, and development skills. They will also understand essential concepts such as authentication, application security, Git, GitHub, and website deployment.",
-
       "After completing this course, students will have the technical foundation and practical experience required to explore career opportunities such as Full Stack Developer, Frontend Developer, Backend Developer, and Web Developer.",
     ],
   },
@@ -153,16 +149,18 @@ const Courses = () => {
   const navigate = useNavigate();
 
   const handleEnroll = (course) => {
-    navigate("/login", { state: { selectedCourse: course } });
+    navigate("/login", {
+      state: { selectedCourse: course },
+    });
   };
 
   return (
-    <section className="courses-section">
+    <section className="courses-section" id="courses">
       <div className="courses-header">
         <h1>Our Courses</h1>
         <p>
-          Explore industry-focused training programs at NFskills Institute to
-          build your career.
+          Explore industry-focused training programs at
+          NFskills Institute to build your career.
         </p>
       </div>
 
@@ -175,16 +173,23 @@ const Courses = () => {
                 alt={course.title}
                 className="course-image"
               />
-              <span className="course-badge">{course.category}</span>
+
+              <span className="course-badge">
+                {course.category}
+              </span>
             </div>
 
             <div className="course-content">
               <div className="course-title-row">
                 <h2>{course.title}</h2>
-                <span className="course-price">{course.price}</span>
+                <span className="course-price">
+                  {course.price}
+                </span>
               </div>
 
-              <p className="course-short-desc">{course.shortDesc}</p>
+              <p className="course-short-desc">
+                {course.shortDesc}
+              </p>
 
               <div className="course-actions">
                 <button
@@ -206,16 +211,20 @@ const Courses = () => {
         ))}
       </div>
 
-      {/* Modal for Full Description */}
+      {/* Course Details Modal */}
       {selectedCourse && (
         <div
           className="modal-overlay"
           onClick={() => setSelectedCourse(null)}
         >
-          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal-box"
+            onClick={(event) => event.stopPropagation()}
+          >
             <button
               className="modal-close"
               onClick={() => setSelectedCourse(null)}
+              aria-label="Close course details"
             >
               ×
             </button>
@@ -229,6 +238,7 @@ const Courses = () => {
             <div className="modal-body">
               <div className="modal-header-row">
                 <h2>{selectedCourse.title}</h2>
+
                 <span className="course-price">
                   {selectedCourse.price}
                 </span>

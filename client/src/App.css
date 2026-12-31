@@ -1,44 +1,55 @@
-
-/* Global Website Styling */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
-body {
-  font-family: Arial, sans-serif;
+#home,
+#about,
+#courses,
+#contact {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* FIX: Section navigation alignment */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+#home,
+#about,
+#courses,
+#contact {
+  scroll-margin-top: 0 !important;
+  scroll-snap-align: start;
+}
+
+/* Keep each homepage section visually separate */
+.home-page,
+.about-page,
+.courses-section,
+.contact-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  scroll-margin-top: 0 !important;
+}
+
+/* Avoid previous section content appearing through */
+.about-page,
+.courses-section,
+.contact-page {
   background-color: #ffffff;
-  color: #142D4E;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
-}
-
-main {
-  width: 100%;
-}
-
-/* Common Theme Colors */
-
-:root {
-  --primary-color: #142D4E;
-  --secondary-color: #C6A04A;
-  --white-color: #ffffff;
-  --text-color: #333333;
-}
-
-/* Common Links */
-
-a {
-  text-decoration: none;
-}
-
-/* Responsive Images */
-
-img {
-  max-width: 100%;
+/* Navbar stays above sections */
+.navbar {
+  z-index: 9999;
 }

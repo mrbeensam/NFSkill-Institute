@@ -1,25 +1,129 @@
-import { useState, useEffect } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+
+import { useState, useEffect, useCallback } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const links = [
-  { to: "/", label: "Home" },
-  { to: "/courses", label: "Courses" },
-  { to: "/about", label: "About Us" },
-  { to: "/contact", label: "Contact" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About Us" },
+  { id: "courses", label: "Courses" },
+  { id: "contact", label: "Contact" },
 ];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const [activeSection, setActiveSection] = useState("home");
 
-  // Close the mobile menu when the page changes
-  useEffect(() => setOpen(false), [pathname]);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const getSectionTarget = (id) => {
+    const section = document.getElementById(id);
+    if (!section) return null;
+
+    if (id === "courses") {
+      return section.querySelector(".courses-header");
+    }
+
+    if (id === "about") {
+      return section.querySelector(".about-banner");
+    }
+
+    if (id === "contact") {
+      return section.querySelector(".contact-header");
+    }
+
+    return section;
+  };
+
+  const scrollToSection = useCallback((id) => {
+    const target = getSectionTarget(id);
+    if (!target) return;
+
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth",
+    });
+
+    setActiveSection(id);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+
+    if (location.pathname === "/" && location.hash) {
+      const sectionId = location.hash.replace("#", "");
+
+      const timer = setTimeout(() => {
+        scrollToSection(sectionId);
+      }, 350);
+
+      return () => clearTimeout(timer);
+    }
+
+    if (location.pathname === "/") {
+      setActiveSection("home");
+    }
+  }, [location.pathname, location.hash, scrollToSection]);
+
+  useEffect(() => {
+    if (location.pathname !== "/") return;
+
+    const handleScroll = () => {
+      let currentSection = "home";
+
+      links.forEach((link) => {
+        const target = getSectionTarget(link.id);
+
+        if (
+          target &&
+          target.getBoundingClientRect().top <= 100
+        ) {
+          currentSection = link.id;
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [location.pathname]);
+
+  const handleSectionClick = (event, id) => {
+    event.preventDefault();
+    setOpen(false);
+
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`);
+      return;
+    }
+
+    window.history.replaceState(null, "", `/#${id}`);
+    scrollToSection(id);
+  };
 
   return (
     <nav className="navbar">
-      <Link to="/" className="logo">
-        <img src="/images/LOGO1-150x150.webq.jpg" alt="NF Skills Logo" />
+      <Link
+        to="/#home"
+        className="logo"
+        onClick={(event) => handleSectionClick(event, "home")}
+      >
+        <img
+          src="/images/LOGO1-150x150.webq.jpg"
+          alt="NF Skills Logo"
+        />
       </Link>
 
       <button
@@ -34,14 +138,29 @@ function Navbar() {
 
       <ul className={open ? "nav-links open" : "nav-links"}>
         {links.map((link) => (
-          <li key={link.to}>
-            <NavLink to={link.to} end={link.to === "/"}>
+          <li key={link.id}>
+            <a
+              href={`/#${link.id}`}
+              className={
+                activeSection === link.id ? "active" : ""
+              }
+              onClick={(event) =>
+                handleSectionClick(event, link.id)
+              }
+            >
               {link.label}
-            </NavLink>
+            </a>
           </li>
         ))}
+
         <li>
-          <Link to="/login" className="login-btn">Login</Link>
+          <Link
+            to="/login"
+            className="login-btn"
+            onClick={() => setOpen(false)}
+          >
+            Login
+          </Link>
         </li>
       </ul>
     </nav>

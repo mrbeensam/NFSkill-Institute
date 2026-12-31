@@ -16,7 +16,6 @@ import Login from "./pages/Login";
 import AdminLogin from "./pages/AdminLogin";
 import Contact from "./pages/Contact";
 
-// Student LMS Imports
 import StudentLayout from "./LMS/layout/StudentLayout";
 import StudentDashboard from "./LMS/layout/StudentDashboard";
 import MyCourses from "./LMS/student/MyCourses";
@@ -26,7 +25,6 @@ import MyProfile from "./LMS/student/MyProfile";
 import StudentProtectedRoute from "./LMS/student/StudentProtectedRoute";
 import ChangePassword from "./LMS/student/ChangePassword";
 
-// Admin LMS Imports
 import AdminLayout from "./LMS/components/AdminLayout";
 import AdminDashboard from "./LMS/admin/AdminDashboard";
 import CoursesAdmin from "./LMS/admin/Courses";
@@ -34,6 +32,17 @@ import Batches from "./LMS/admin/Batches";
 import ManageStudents from "./LMS/admin/ManageStudents";
 
 import "./App.css";
+
+function PublicHome() {
+  return (
+    <>
+      <Home />
+      <About />
+      <Courses />
+      <Contact />
+    </>
+  );
+}
 
 function App() {
   const location = useLocation();
@@ -49,15 +58,19 @@ function App() {
 
       {!hidePublicChrome && <Navbar />}
 
-      <main>
+      <div className="app-main">
         <Routes>
-          {/* PUBLIC WEBSITE ROUTES */}
+          {/* PUBLIC WEBSITE */}
 
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<PublicHome />} />
+
+          {/* Keep old URLs working */}
+
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/trainers" element={<Trainers />} />
           <Route path="/why-choose-us" element={<WhyChooseUs />} />
+          <Route path="/contact" element={<Contact />} />
 
           <Route path="/login" element={<Login />} />
 
@@ -67,7 +80,6 @@ function App() {
           />
 
           <Route path="/admin-login" element={<AdminLogin />} />
-          <Route path="/contact" element={<Contact />} />
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
@@ -82,7 +94,7 @@ function App() {
             }
           />
 
-          {/* PROTECTED STUDENT LMS ROUTES */}
+          {/* STUDENT LMS */}
 
           <Route
             path="/student"
@@ -93,9 +105,7 @@ function App() {
             }
           >
             <Route index element={<StudentDashboard />} />
-
             <Route path="dashboard" element={<StudentDashboard />} />
-
             <Route path="courses" element={<MyCourses />} />
 
             <Route
@@ -103,13 +113,8 @@ function App() {
               element={<Navigate to="/student/video-lectures" replace />}
             />
 
-            <Route
-              path="video-lectures"
-              element={<VideoLectures />}
-            />
-
+            <Route path="video-lectures" element={<VideoLectures />} />
             <Route path="attendance" element={<Attendance />} />
-
             <Route path="profile" element={<MyProfile />} />
 
             <Route
@@ -118,7 +123,7 @@ function App() {
             />
           </Route>
 
-          {/* ADMIN LMS ROUTES */}
+          {/* ADMIN LMS */}
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route
@@ -126,26 +131,17 @@ function App() {
               element={<Navigate to="/admin/dashboard" replace />}
             />
 
-            <Route
-              path="dashboard"
-              element={<AdminDashboard />}
-            />
-
+            <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="courses" element={<CoursesAdmin />} />
-
             <Route path="batches" element={<Batches />} />
-
-            <Route
-              path="students"
-              element={<ManageStudents />}
-            />
+            <Route path="students" element={<ManageStudents />} />
           </Route>
 
-          {/* DEFAULT ROUTE */}
+          {/* DEFAULT */}
 
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </main>
+      </div>
 
       {!hidePublicChrome && <Footer />}
     </>
